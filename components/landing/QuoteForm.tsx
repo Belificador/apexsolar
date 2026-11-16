@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -78,7 +78,6 @@ export default function QuoteForm() {
   const [submittedLead, setSubmittedLead] = useState<Lead | null>(null);
   const [storageError, setStorageError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [direction, setDirection] = useState(1);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -122,7 +121,6 @@ export default function QuoteForm() {
 
   function goTo(nextStep: number) {
     setAttempted(false);
-    if (nextStep !== step) setDirection(nextStep > step ? 1 : -1);
     setStep(nextStep);
   }
 
@@ -250,14 +248,10 @@ export default function QuoteForm() {
         </div>
 
         <div className="mt-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={step}
-              initial={reduced ? { opacity: 0 } : { opacity: 0, x: direction * 32 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, x: direction * -32 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-            >
+          <div
+            key={step}
+            className={reduced ? "" : "animate-step-in"}
+          >
           {step === 0 ? (
             <fieldset>
               <legend className="text-lg font-semibold text-navy-950">
@@ -473,8 +467,7 @@ export default function QuoteForm() {
               </div>
             </fieldset>
           ) : null}
-            </motion.div>
-          </AnimatePresence>
+          </div>
 
           {storageError ? (
             <p

@@ -7,12 +7,10 @@ import TrustMarquee from "@/components/landing/TrustMarquee";
 import Faq from "@/components/landing/Faq";
 import ScrollProgress from "@/components/motion/ScrollProgress";
 import SmoothScroll from "@/components/motion/SmoothScroll";
-import CustomCursor from "@/components/motion/CustomCursor";
 
 export default function LandingPage() {
   return (
     <SmoothScroll>
-      <CustomCursor />
       <ScrollProgress />
       <UrgencyBanner />
       <Navbar />

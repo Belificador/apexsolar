@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ShieldCheck,
   PiggyBank,
@@ -33,7 +32,7 @@ function SavingsGauge() {
   const circumference = 2 * Math.PI * 54;
   const target = 0.8;
   return (
-    <div className="relative mx-auto h-36 w-36 shrink-0">
+    <div className="relative h-32 w-32 shrink-0">
       <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
         <circle cx="64" cy="64" r="54" fill="none" stroke="#1e293b" strokeWidth="10" />
         <motion.circle
@@ -54,10 +53,10 @@ function SavingsGauge() {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <div className="text-3xl font-bold text-white">
+        <div className="text-2xl font-bold text-white">
           <AnimatedCounter to={80} suffix="%" />
         </div>
-        <p className="text-xs text-gray-400">ahorro posible</p>
+        <p className="text-[10px] text-gray-400">ahorro posible</p>
       </div>
     </div>
   );
@@ -65,13 +64,6 @@ function SavingsGauge() {
 
 export default function Hero() {
   const reduced = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 90]);
-  const particlesY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 140]);
 
   const fadeUp = (delay: number) => ({
     initial: reduced ? { opacity: 0 } : { opacity: 0, y: 24 },
@@ -80,10 +72,8 @@ export default function Hero() {
   });
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-navy-950 text-white">
-      <motion.div className="absolute inset-0" style={{ y: particlesY }}>
-        <SolarParticles />
-      </motion.div>
+    <section className="relative overflow-hidden bg-navy-950 text-white">
+      <SolarParticles />
       <motion.div
         aria-hidden
         className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-solar-500/10 blur-3xl"
@@ -138,25 +128,24 @@ export default function Hero() {
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="relative space-y-6"
+          className="space-y-6"
         >
-          <motion.div style={{ y: imageY }} className="relative">
-            <MaskReveal
-              src="/img/instalaciontecho.jpeg"
-              alt="Técnicos de Apex Solar instalando paneles solares en un techo"
-              className="aspect-[4/3] w-full rounded-2xl border border-navy-800 shadow-2xl"
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-            <div className="absolute -bottom-8 -left-4 z-10 flex items-center gap-4 rounded-2xl border border-navy-800 bg-navy-900/95 p-4 shadow-xl backdrop-blur sm:-left-8">
-              <SavingsGauge />
-              <p className="hidden max-w-[180px] text-xs leading-relaxed text-gray-400 sm:block">
-                Reducción típica del cargo de electricidad en instalaciones bien
-                dimensionadas.
-              </p>
-            </div>
-          </motion.div>
-          <div className="rounded-2xl border border-navy-800 bg-navy-900 p-6 pt-10 text-gray-200 lg:pt-6">
+          <MaskReveal
+            src="/img/instalaciontecho.jpeg"
+            alt="Técnicos de Apex Solar instalando paneles solares en un techo"
+            className="aspect-[4/3] w-full rounded-2xl border border-navy-800 shadow-2xl"
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+          <div className="flex items-center gap-5 rounded-2xl border border-navy-800 bg-navy-900 p-5">
+            <SavingsGauge />
+            <p className="text-xs leading-relaxed text-gray-400">
+              Reducción típica del cargo de electricidad en instalaciones bien
+              dimensionadas. Solicita tu pre-evaluación y recibe la proyección de
+              ahorro exacta para tu propiedad.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-navy-800 bg-navy-900 p-6 text-gray-200">
             <h2 className="text-lg font-semibold text-white">
               ¿Por qué es obligatoria la pre-evaluación?
             </h2>
