@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Reveal from "@/components/motion/Reveal";
 
 const FAQ_ITEMS = [
   {
@@ -28,11 +30,14 @@ const FAQ_ITEMS = [
 
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reduced = useReducedMotion();
   return (
     <section id="preguntas" className="bg-gray-50 py-16">
       <div className="mx-auto max-w-3xl px-4">
-        <h2 className="text-center text-3xl font-bold text-navy-950">Preguntas frecuentes</h2>
-        <div className="mt-10 divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
+        <Reveal>
+          <h2 className="text-center text-3xl font-bold text-navy-950">Preguntas frecuentes</h2>
+        </Reveal>
+        <Reveal className="mt-10 divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white" delay={0.15}>
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -44,18 +49,34 @@ export default function Faq() {
                   aria-expanded={isOpen}
                 >
                   <span className="font-medium text-navy-950">{item.question}</span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-gray-500 transition-transform ${isOpen ? "rotate-180" : ""}`}
-                    aria-hidden
-                  />
+                  <motion.span
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="shrink-0 text-gray-500"
+                  >
+                    <ChevronDown className="h-5 w-5" aria-hidden />
+                  </motion.span>
                 </button>
-                {isOpen ? (
-                  <p className="px-6 pb-5 text-sm leading-relaxed text-gray-700">{item.answer}</p>
-                ) : null}
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      key="answer"
+                      initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                      animate={reduced ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                      exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-6 pb-5 text-sm leading-relaxed text-gray-700">
+                        {item.answer}
+                      </p>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
               </div>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

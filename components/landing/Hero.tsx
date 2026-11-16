@@ -1,60 +1,166 @@
-import { ShieldCheck, PiggyBank, BatteryCharging, ArrowRight } from "lucide-react";
+"use client";
 
-export function Hero() {
+import { motion, useReducedMotion } from "motion/react";
+import {
+  ShieldCheck,
+  PiggyBank,
+  BatteryCharging,
+  ArrowRight,
+  Sun,
+} from "lucide-react";
+import AnimatedCounter from "@/components/motion/AnimatedCounter";
+
+const CLAIMS = [
+  {
+    icon: PiggyBank,
+    text: "Ahorro de hasta el 80 % en tu recibo de electricidad cada mes.",
+  },
+  {
+    icon: BatteryCharging,
+    text: "Respaldo energético para tu casa o negocio durante interrupciones.",
+  },
+  {
+    icon: ShieldCheck,
+    text: "25 años de garantía de rendimiento según fabricante.",
+  },
+];
+
+function SavingsGauge() {
+  const reduced = useReducedMotion();
+  const circumference = 2 * Math.PI * 54;
+  const target = 0.8;
   return (
-    <section className="bg-navy-950 text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-2 lg:items-center">
+    <div className="relative mx-auto h-40 w-40">
+      <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
+        <circle
+          cx="64"
+          cy="64"
+          r="54"
+          fill="none"
+          stroke="#1e293b"
+          strokeWidth="10"
+        />
+        <motion.circle
+          cx="64"
+          cy="64"
+          r="54"
+          fill="none"
+          stroke="#f59e0b"
+          strokeWidth="10"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={reduced ? { strokeDashoffset: circumference * (1 - target) } : { strokeDashoffset: circumference }}
+          whileInView={{ strokeDashoffset: circumference * (1 - target) }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.8, ease: "easeOut", delay: 0.4 }}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <Sun className="h-5 w-5 text-solar-500" aria-hidden />
+        <div className="text-3xl font-bold text-white">
+          <AnimatedCounter to={80} suffix="%" />
+        </div>
+        <p className="text-xs text-gray-400">ahorro posible</p>
+      </div>
+    </div>
+  );
+}
+
+export default function Hero() {
+  const reduced = useReducedMotion();
+  const fadeUp = (delay: number) => ({
+    initial: reduced ? { opacity: 0 } : { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] as const },
+  });
+
+  return (
+    <section className="relative overflow-hidden bg-navy-950 text-white">
+      <motion.div
+        aria-hidden
+        className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-solar-500/10 blur-3xl"
+        animate={reduced ? {} : { scale: [1, 1.15, 1], opacity: [0.6, 0.9, 0.6] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="mb-3 inline-flex rounded-full bg-navy-800 px-3 py-1 text-xs font-medium text-solar-400">
+          <motion.p
+            {...fadeUp(0)}
+            className="mb-3 inline-flex rounded-full bg-navy-800 px-3 py-1 text-xs font-medium text-solar-400"
+          >
             Pre-evaluación gratuita · Respuesta del equipo operativo
-          </p>
-          <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
+          </motion.p>
+          <motion.h1
+            {...fadeUp(0.15)}
+            className="text-4xl font-bold leading-tight sm:text-5xl"
+          >
             Reduce tu factura eléctrica hasta un{" "}
-            <span className="text-solar-500">80 %</span> con energía solar
-          </h1>
-          <p className="mt-4 text-lg text-gray-300">
+            <span className="text-solar-500">
+              <AnimatedCounter to={80} suffix=" %" />
+            </span>{" "}
+            con energía solar
+          </motion.h1>
+          <motion.p {...fadeUp(0.3)} className="mt-4 text-lg text-gray-300">
             Un sistema de paneles solares convierte la radiación del sol en electricidad
             para tu propiedad: consume lo que genera, exporta el excedente y respalda tu
             operación con 25 años de garantía de rendimiento según fabricante.
-          </p>
+          </motion.p>
           <ul className="mt-6 space-y-3 text-gray-200">
-            <li className="flex items-start gap-3">
-              <PiggyBank className="mt-0.5 h-5 w-5 shrink-0 text-solar-500" aria-hidden />
-              Ahorro de hasta el 80 % en tu recibo de electricidad cada mes.
-            </li>
-            <li className="flex items-start gap-3">
-              <BatteryCharging className="mt-0.5 h-5 w-5 shrink-0 text-solar-500" aria-hidden />
-              Respaldo energético para tu casa o negocio durante interrupciones.
-            </li>
-            <li className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-solar-500" aria-hidden />
-              25 años de garantía de rendimiento según fabricante.
-            </li>
+            {CLAIMS.map((claim, index) => (
+              <motion.li
+                key={claim.text}
+                {...fadeUp(0.45 + index * 0.12)}
+                className="flex items-start gap-3"
+              >
+                <claim.icon className="mt-0.5 h-5 w-5 shrink-0 text-solar-500" aria-hidden />
+                {claim.text}
+              </motion.li>
+            ))}
           </ul>
-          <a
-            href="#cotizador"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-solar-500 px-6 py-3 font-semibold text-navy-950 transition hover:bg-solar-400"
-          >
-            Iniciar pre-evaluación gratuita
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
+          <motion.div {...fadeUp(0.85)}>
+            <motion.a
+              href="#cotizador"
+              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-solar-500 px-6 py-3 font-semibold text-navy-950 shadow-lg shadow-solar-500/20"
+              whileHover={reduced ? {} : { scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 17 }}
+            >
+              Iniciar pre-evaluación gratuita
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </motion.a>
+          </motion.div>
         </div>
-        <div className="rounded-2xl border border-navy-800 bg-navy-900 p-6 text-gray-200">
-          <h2 className="text-lg font-semibold text-white">
-            ¿Por qué es obligatoria la pre-evaluación?
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed">
-            Por el volumen de solicitudes recibidas, nuestro equipo operativo asigna
-            los cupos técnicos por zona y semana. La pre-evaluación nos permite filtrar
-            cada solicitud por lugar, presupuesto y fecha deseada antes de contactarte,
-            de modo que solo agendamos visitas donde existe viabilidad técnica real.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed">
-            Al completar los 4 pasos, tu solicitud entra a la cola del equipo con una
-            prioridad calculada automáticamente. Si tu perfil encaja, recibirás contacto
-            en menos de 24 horas hábiles.
-          </p>
-        </div>
+
+        <motion.div
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
+          className="space-y-6"
+        >
+          <div className="rounded-2xl border border-navy-800 bg-navy-900 p-6 text-gray-200">
+            <div className="flex flex-col items-center gap-2 border-b border-navy-800 pb-6">
+              <SavingsGauge />
+              <p className="text-center text-xs text-gray-400">
+                Reducción típica del cargo de electricidad en instalaciones bien
+                dimensionadas.
+              </p>
+            </div>
+            <h2 className="mt-6 text-lg font-semibold text-white">
+              ¿Por qué es obligatoria la pre-evaluación?
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed">
+              Por el volumen de solicitudes recibidas, nuestro equipo operativo asigna
+              los cupos técnicos por zona y semana. La pre-evaluación nos permite filtrar
+              cada solicitud por lugar, presupuesto y fecha deseada antes de contactarte,
+              de modo que solo agendamos visitas donde existe viabilidad técnica real.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed">
+              Al completar los 4 pasos, tu solicitud entra a la cola del equipo con una
+              prioridad calculada automáticamente. Si tu perfil encaja, recibirás contacto
+              en menos de 24 horas hábiles.
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

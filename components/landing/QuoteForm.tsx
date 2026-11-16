@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -77,6 +78,8 @@ export default function QuoteForm() {
   const [submittedLead, setSubmittedLead] = useState<Lead | null>(null);
   const [storageError, setStorageError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [direction, setDirection] = useState(1);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const draft = loadQuoteDraft();
@@ -119,6 +122,7 @@ export default function QuoteForm() {
 
   function goTo(nextStep: number) {
     setAttempted(false);
+    if (nextStep !== step) setDirection(nextStep > step ? 1 : -1);
     setStep(nextStep);
   }
 
@@ -160,7 +164,12 @@ export default function QuoteForm() {
     return (
       <section id="cotizador" className="bg-gray-50 py-16">
         <div className="mx-auto max-w-2xl px-4">
-          <div className="rounded-2xl border border-green-200 bg-white p-8 text-center shadow-sm">
+          <motion.div
+            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            className="rounded-2xl border border-green-200 bg-white p-8 text-center shadow-sm"
+          >
             <CheckCircle2 className="mx-auto h-12 w-12 text-green-600" aria-hidden />
             <h2 className="mt-4 text-2xl font-bold text-navy-950">
               Solicitud registrada correctamente
@@ -190,7 +199,7 @@ export default function QuoteForm() {
             >
               Registrar otra solicitud
             </button>
-          </div>
+          </motion.div>
         </div>
       </section>
     );
@@ -210,7 +219,7 @@ export default function QuoteForm() {
           {STEPS.map((item, index) => (
             <li
               key={item.title}
-              className={`rounded-lg border px-2 py-2 text-center text-xs font-medium ${
+              className={`rounded-lg border px-2 py-2 text-center text-xs font-medium transition-colors ${
                 index === step
                   ? "border-solar-500 bg-solar-500/10 text-navy-950"
                   : index < step
@@ -218,14 +227,37 @@ export default function QuoteForm() {
                     : "border-gray-200 bg-white text-gray-500"
               }`}
             >
-              <item.icon className="mx-auto h-4 w-4" aria-hidden />
+              <motion.span
+                className="mx-auto block"
+                initial={false}
+                animate={index === step ? { scale: 1.15 } : { scale: 1 }}
+                transition={{ type: "spring", stiffness: 400, damping: 18 }}
+              >
+                <item.icon className="mx-auto h-4 w-4" aria-hidden />
+              </motion.span>
               <span className="mt-1 hidden sm:block">{item.title}</span>
               <span className="sm:hidden">Paso {index + 1}</span>
             </li>
           ))}
         </ol>
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-gray-200">
+          <motion.div
+            className="h-full bg-solar-500"
+            initial={false}
+            animate={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+          />
+        </div>
 
         <div className="mt-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={step}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, x: direction * 32 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, x: direction * -32 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
           {step === 0 ? (
             <fieldset>
               <legend className="text-lg font-semibold text-navy-950">
@@ -441,6 +473,8 @@ export default function QuoteForm() {
               </div>
             </fieldset>
           ) : null}
+            </motion.div>
+          </AnimatePresence>
 
           {storageError ? (
             <p
@@ -454,34 +488,42 @@ export default function QuoteForm() {
           ) : null}
 
           <div className="mt-8 flex items-center justify-between">
-            <button
+            <motion.button
               type="button"
               onClick={() => goTo(Math.max(step - 1, 0))}
               disabled={step === 0}
               className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-40"
+              whileHover={step === 0 || reduced ? {} : { x: -2 }}
+              whileTap={{ scale: 0.97 }}
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               Atrás
-            </button>
+            </motion.button>
             {step < STEPS.length - 1 ? (
-              <button
+              <motion.button
                 type="button"
                 onClick={next}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-navy-950 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-900"
+                whileHover={reduced ? {} : { scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
                 Continuar
                 <ArrowRight className="h-4 w-4" aria-hidden />
-              </button>
+              </motion.button>
             ) : (
-              <button
+              <motion.button
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-solar-500 px-6 py-2.5 text-sm font-semibold text-navy-950 transition hover:bg-solar-400 disabled:opacity-50"
+                whileHover={reduced ? {} : { scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
                 <Send className="h-4 w-4" aria-hidden />
                 {submitting ? "Enviando…" : "Enviar solicitud"}
-              </button>
+              </motion.button>
             )}
           </div>
         </div>
