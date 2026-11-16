@@ -1,0 +1,138 @@
+"use client";
+
+import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
+import { Sun, Plug, Gauge } from "lucide-react";
+import Reveal, { RevealStagger, RevealItem } from "@/components/motion/Reveal";
+import KineticTitle from "@/components/motion/KineticTitle";
+
+const CARDS = [
+  {
+    src: "/img/kitapex.jpeg",
+    alt: "Kit completo Apex Solar: paneles, inversor híbrido, batería de litio y cableado",
+    title: "Equipos de grado comercial",
+    description:
+      "Paneles de alta eficiencia, inversor híbrido y batería de litio con monitoreo en tiempo real. Cada componente viene etiquetado, certificado y con garantía de fabricante.",
+  },
+  {
+    src: "/img/instalacion.jpeg",
+    alt: "Instalación en progreso con equipo Apex Solar en fachada de vivienda",
+    title: "Instalación certificada",
+    description:
+      "Cuadrillas propias con protocolos de seguridad y pruebas de arranque documentadas. Dejamos tu propiedad igual o mejor que como la encontramos.",
+  },
+  {
+    src: "/img/camioneta.jpeg",
+    alt: "Unidad de servicios y mantenimiento de Apex Solar",
+    title: "Servicio en campo continuo",
+    description:
+      "Unidades de servicios y mantenimiento cubren tu zona: revisiones periódicas, limpieza de paneles y soporte correctivo sin intermediarios.",
+  },
+];
+
+export default function StickyShowcase() {
+  const reduced = useReducedMotion();
+  return (
+    <section className="bg-gray-50 py-20">
+      <div className="mx-auto max-w-6xl px-4">
+        <Reveal>
+          <p className="text-center text-sm font-medium tracking-wide text-solar-600 uppercase">
+            Nuestro trabajo en campo
+          </p>
+          <h2 className="mt-2 text-center text-3xl font-bold text-navy-950 sm:text-4xl">
+            <KineticTitle text="Lo que incluye tu instalación" />
+          </h2>
+        </Reveal>
+
+        <div className="mt-12">
+          {CARDS.map((card, index) => (
+            <div
+              key={card.title}
+              className="sticky mb-8"
+              style={{ top: `${88 + index * 24}px` }}
+            >
+              <motion.article
+                className="grid overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl md:grid-cols-2"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+              >
+                <div className="relative min-h-64 md:min-h-80">
+                  <Image
+                    src={card.src}
+                    alt={card.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col justify-center gap-3 p-8">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-solar-500 font-bold text-navy-950">
+                    {index + 1}
+                  </span>
+                  <h3 className="text-2xl font-bold text-navy-950">{card.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-700">{card.description}</p>
+                </div>
+              </motion.article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const EDU_CARDS = [
+  {
+    icon: Sun,
+    title: "Captamos la energía del sol",
+    description:
+      "Los paneles fotovoltaicos instalados en tu techo convierten la luz solar en electricidad durante el día, sin ruido, sin combustible y sin emisiones.",
+  },
+  {
+    icon: Plug,
+    title: "Consumes tu propia energía",
+    description:
+      "La electricidad generada alimenta directamente tu propiedad. El excedente que no consumes se compensa en tu factura con el esquema de medición neta de tu compañía eléctrica.",
+  },
+  {
+    icon: Gauge,
+    title: "Monitoreas y ahorras",
+    description:
+      "Un sistema de monitoreo muestra la producción en tiempo real. Con cada ciclo de facturación verás la reducción directa en tu recibo, de hasta el 80 %.",
+  },
+];
+
+export function EduCards() {
+  const reduced = useReducedMotion();
+  return (
+    <section className="bg-white py-16">
+      <div className="mx-auto max-w-6xl px-4">
+        <Reveal>
+          <h2 className="text-center text-3xl font-bold text-navy-950">
+            <KineticTitle text="¿De qué trata nuestro sistema de paneles solares?" highlight="paneles" />
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-gray-500">
+            Tres conceptos simples explican cómo funciona la instalación de principio a fin.
+          </p>
+        </Reveal>
+        <RevealStagger className="mt-10 grid gap-6 md:grid-cols-3">
+          {EDU_CARDS.map((card) => (
+            <RevealItem key={card.title} as="article">
+              <motion.div
+                className="h-full rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-sm transition-shadow hover:shadow-md"
+                whileHover={reduced ? {} : { y: -6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                <card.icon className="h-8 w-8 text-solar-600" aria-hidden />
+                <h3 className="mt-4 text-lg font-semibold text-navy-950">{card.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-700">{card.description}</p>
+              </motion.div>
+            </RevealItem>
+          ))}
+        </RevealStagger>
+      </div>
+    </section>
+  );
+}

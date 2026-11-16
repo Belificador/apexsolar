@@ -19,3 +19,12 @@ body {
   color: var(--color-navy-950);
   font-family: var(--font-sans);
 }
+
+body.custom-cursor-active,
+body.custom-cursor-active a,
+body.custom-cursor-active button,
+body.custom-cursor-active input,
+body.custom-cursor-active select,
+body.custom-cursor-active label {
+  cursor: none;
+}
