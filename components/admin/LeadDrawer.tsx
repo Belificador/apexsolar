@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { X, Copy, Check, MessageCircle, ShieldQuestion } from "lucide-react";
+import { useEffect, useState } from "react";
+import { X, Copy, Check, MessageCircle, ShieldQuestion, Link2, Send } from "lucide-react";
 import type { Lead } from "@/lib/leads";
 import {
   BUDGET_LABELS,
@@ -12,7 +12,12 @@ import {
   formatMoney,
   priorityRationale,
 } from "@/lib/leads";
-import { WHATSAPP_SCRIPTS, buildWhatsappDeepLink } from "@/lib/scripts";
+import {
+  WHATSAPP_SCRIPTS,
+  buildWhatsappDeepLink,
+  buildDirectFormUrl,
+  buildFormInviteDeepLink,
+} from "@/lib/scripts";
 import PriorityBadge from "@/components/PriorityBadge";
 import StatusSelect from "@/components/StatusSelect";
 import { LeadMeta } from "@/components/admin/LeadTable";
@@ -71,6 +76,78 @@ function ScriptCard({ lead, script }: { lead: Lead; script: (typeof WHATSAPP_SCR
         )}
       </button>
     </div>
+  );
+}
+
+function DirectFormCard({ lead }: { lead: Lead }) {
+  const [origin, setOrigin] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  const formUrl = origin ? buildDirectFormUrl(origin) : "";
+
+  async function copy() {
+    if (!formUrl) return;
+    try {
+      await navigator.clipboard.writeText(formUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Copia el enlace del formulario:", formUrl);
+    }
+  }
+
+  return (
+    <section className="rounded-xl border border-solar-300 bg-solar-500/5 p-4">
+      <h4 className="flex items-center gap-1.5 text-sm font-semibold text-navy-950">
+        <Link2 className="h-4 w-4 text-solar-600" aria-hidden />
+        Ruta directa del formulario
+      </h4>
+      <p className="mt-1.5 text-xs leading-relaxed text-gray-600">
+        Envía este enlace si el cliente prefiere no navegar la página principal: abre
+        el formulario de 4 pasos de inmediato.
+      </p>
+      <div className="mt-3 flex gap-2">
+        <input
+          readOnly
+          value={formUrl}
+          onFocus={(event) => event.currentTarget.select()}
+          aria-label="Enlace directo al formulario de pre-evaluación"
+          className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-700"
+        />
+        <button
+          type="button"
+          onClick={copy}
+          disabled={!formUrl}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-100 disabled:opacity-50"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-green-600" aria-hidden />
+              Copiado
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5" aria-hidden />
+              Copiar enlace
+            </>
+          )}
+        </button>
+      </div>
+      <a
+        href={origin ? buildFormInviteDeepLink(lead, origin) : undefined}
+        aria-disabled={!origin}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-green-500 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      >
+        <Send className="h-3.5 w-3.5" aria-hidden />
+        Enviar formulario por WhatsApp a {lead.fullName.split(" ")[0]}
+      </a>
+    </section>
   );
 }
 
@@ -153,6 +230,10 @@ export default function LeadDrawer({ lead, onClose, onStatusChange }: LeadDrawer
                 label="Cambiar estado del lead"
               />
             </div>
+          </section>
+
+          <section>
+            <DirectFormCard lead={lead} />
           </section>
 
           <section>

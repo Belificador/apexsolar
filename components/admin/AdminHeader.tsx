@@ -1,9 +1,19 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { Download, RotateCcw, ArrowLeft, MessageSquareText, Loader2 } from "lucide-react";
+import {
+  Download,
+  RotateCcw,
+  ArrowLeft,
+  MessageSquareText,
+  Loader2,
+  Link2,
+  Check,
+} from "lucide-react";
 import type { Lead } from "@/lib/leads";
 import { STATUS_LABELS, exportLeadsJson } from "@/lib/leads";
+import { buildDirectFormUrl } from "@/lib/scripts";
 import KpiCards from "@/components/admin/KpiCards";
 
 interface AdminHeaderProps {
@@ -13,6 +23,8 @@ interface AdminHeaderProps {
 }
 
 export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeaderProps) {
+  const [linkCopied, setLinkCopied] = useState(false);
+
   function downloadExport() {
     const blob = new Blob([exportLeadsJson(leads)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -21,6 +33,17 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
     anchor.download = `apex_solar_leads_${new Date().toISOString().slice(0, 10)}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
+  }
+
+  async function copyFormLink() {
+    const formUrl = buildDirectFormUrl(window.location.origin);
+    try {
+      await navigator.clipboard.writeText(formUrl);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      window.prompt("Copia el enlace directo del formulario:", formUrl);
+    }
   }
 
   return (
@@ -35,6 +58,23 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={copyFormLink}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-navy-800 px-3 py-2 text-sm text-gray-200 transition hover:bg-navy-900"
+            >
+              {linkCopied ? (
+                <>
+                  <Check className="h-4 w-4 text-green-500" aria-hidden />
+                  Enlace copiado
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-4 w-4" aria-hidden />
+                  Copiar enlace del formulario
+                </>
+              )}
+            </button>
             <button
               type="button"
               onClick={downloadExport}

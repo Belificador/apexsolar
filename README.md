@@ -9,7 +9,8 @@ Proyecto estrella de portafolio de **SA Studio**: aplicación Next.js de dos rut
 | Ruta | Descripción |
 | --- | --- |
 | `/` | Landing pública: narrativa de alta demanda, hero educativo, cotizador de 4 pasos, FAQ y footer con crédito de SA Studio. |
-| `/admin` | Panel del personal operativo: PIN de demo, KPIs, filtros en tiempo real (ciudad, presupuesto, fecha, estado), tabla con gestión de estado y drawer con 3 guiones de WhatsApp. |
+| `/formulario` | Ruta directa al cotizador de 4 pasos, sin narrativa ni scroll: el operador puede enviarla por WhatsApp para que el cliente complete la pre-evaluación sin pasar por la landing. |
+| `/admin` | Panel del personal operativo: PIN de demo, KPIs, filtros en tiempo real (ciudad, presupuesto, fecha, estado), tabla con gestión de estado y drawer con 3 guiones de WhatsApp + envío del enlace directo del formulario. |
 
 ## Stack
 

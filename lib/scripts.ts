@@ -36,3 +36,22 @@ export function buildWhatsappDeepLink(lead: Lead, script: WhatsappScript): strin
   const text = encodeURIComponent(script.body(lead));
   return `https://wa.me/${phone}?text=${text}`;
 }
+
+/** Ruta pública del formulario directo (sin pasar por la landing). */
+export const DIRECT_FORM_PATH = "/formulario";
+
+/** Enlace absoluto del formulario a partir del origen actual. */
+export function buildDirectFormUrl(origin: string): string {
+  return `${origin.replace(/\/$/, "")}${DIRECT_FORM_PATH}`;
+}
+
+export function buildFormInviteMessage(lead: Lead, origin: string): string {
+  const url = buildDirectFormUrl(origin);
+  return `Hola ${lead.fullName}, le escribe el equipo de Apex Solar. Para avanzar con su pre-evaluación de paneles solares en ${lead.city}, puede completar el formulario directo aquí (4 pasos, sin costo y sin compromiso):\n\n${url}\n\nAsí su solicitud entra de inmediato a la cola del equipo operativo.`;
+}
+
+export function buildFormInviteDeepLink(lead: Lead, origin: string): string {
+  const phone = normalizeWhatsapp(lead.whatsapp);
+  const text = encodeURIComponent(buildFormInviteMessage(lead, origin));
+  return `https://wa.me/${phone}?text=${text}`;
+}
