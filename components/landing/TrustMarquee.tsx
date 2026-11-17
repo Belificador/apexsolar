@@ -15,16 +15,16 @@ export default function TrustMarquee() {
   const doubled = [...ITEMS, ...ITEMS];
   return (
     <div
-      className="overflow-hidden border-y border-navy-800/40 bg-navy-900 py-4"
+      className="overflow-hidden border-y border-solar-500/15 bg-white/60 py-4 backdrop-blur-sm"
       aria-hidden
     >
       <div className="marquee-track flex w-max items-center gap-12 px-6">
         {doubled.map((item, index) => (
           <span
             key={index}
-            className="flex items-center gap-2 text-sm font-medium text-gray-300 whitespace-nowrap"
+            className="flex items-center gap-2 text-sm font-medium text-gray-600 whitespace-nowrap"
           >
-            <item.icon className="h-4 w-4 text-solar-500" aria-hidden />
+            <item.icon className="h-4 w-4 text-solar-600" aria-hidden />
             {item.text}
           </span>
         ))}

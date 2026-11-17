@@ -14,16 +14,16 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section className="relative overflow-hidden bg-navy-950 py-16 text-white">
+    <section className="relative overflow-hidden bg-[#fffdf7] py-16 text-navy-950">
       <div
         aria-hidden
-        className="sun-orb pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.28),transparent_70%)] blur-2xl"
+        className="sun-orb pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(252,211,77,0.5),transparent_70%)] blur-2xl"
       />
-      <div aria-hidden className="sun-rays opacity-60" />
+      <div aria-hidden className="sun-rays opacity-40" />
       <div className="relative mx-auto max-w-6xl px-4">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
-            <p className="text-sm font-medium tracking-wide text-solar-500 uppercase">
+            <p className="text-sm font-medium tracking-wide text-solar-600 uppercase">
               Operación transparente
             </p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
@@ -33,14 +33,14 @@ export function ProcessSection() {
                 highlightClassName="text-solar-gradient"
               />
             </h2>
-            <p className="mt-4 max-w-xl text-gray-300">
+            <p className="mt-4 max-w-xl text-gray-600">
               Nuestro equipo operativo revisa cada solicitud con filtros de lugar,
               presupuesto y fecha antes de contactarte.
             </p>
             <MaskReveal
               src="/img/serviciotecnico.jpeg"
               alt="Especialista operativo de Apex Solar gestionando solicitudes de clientes"
-              className="mt-8 aspect-[4/3] w-full rounded-2xl border border-navy-800 shadow-xl"
+              className="mt-8 aspect-[4/3] w-full rounded-2xl border border-white shadow-xl shadow-solar-500/10"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </Reveal>
@@ -48,13 +48,13 @@ export function ProcessSection() {
             {STEPS.map((step, index) => (
               <RevealItem key={index}>
                 <motion.div
-                  className="flex items-start gap-4 rounded-2xl border border-navy-800 bg-navy-900 p-5"
-                  whileHover={{ borderColor: "rgba(245, 158, 11, 0.5)" }}
+                  className="flex items-start gap-4 rounded-2xl border border-solar-500/20 bg-white/90 p-5 shadow-sm shadow-solar-500/5"
+                  whileHover={{ borderColor: "rgba(245, 158, 11, 0.55)", y: -2 }}
                 >
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-solar-gradient font-bold text-navy-950 shadow-[0_0_18px_-2px_rgba(249,115,22,0.6)]">
                     {index + 1}
                   </span>
-                  <p className="mt-1.5 text-sm leading-relaxed text-gray-200">{step}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-gray-700">{step}</p>
                 </motion.div>
               </RevealItem>
             ))}
