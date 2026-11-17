@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+import SolarButton from "@/components/motion/SolarButton";
 import {
   ArrowLeft,
   ArrowRight,
@@ -166,9 +166,11 @@ export default function QuoteForm() {
             initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="rounded-2xl border border-green-200 bg-white p-8 text-center shadow-sm"
+            className="rounded-2xl border border-solar-500/30 bg-white p-8 text-center shadow-xl shadow-solar-500/10"
           >
-            <CheckCircle2 className="mx-auto h-12 w-12 text-green-600" aria-hidden />
+            <span className="solar-pop mx-auto grid h-16 w-16 place-items-center rounded-full bg-solar-gradient-soft ring-1 ring-solar-500/30">
+              <CheckCircle2 className="h-9 w-9 text-solar-600" aria-hidden />
+            </span>
             <h2 className="mt-4 text-2xl font-bold text-navy-950">
               Solicitud registrada correctamente
             </h2>
@@ -178,13 +180,10 @@ export default function QuoteForm() {
               <span className="font-semibold">Pendiente de Revisión</span> con prioridad{" "}
               <PriorityBadge priority={computePriority(submittedLead)} />
             </p>
-            <Link
-              href={handoffUrl}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-solar-500 px-6 py-3 font-semibold text-navy-950 transition hover:bg-solar-400"
-            >
+            <SolarButton href={handoffUrl} className="mt-6">
               Ver este registro en el Panel /admin
               <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+            </SolarButton>
             <button
               type="button"
               onClick={() => {
@@ -209,6 +208,10 @@ export default function QuoteForm() {
         <h2 className="text-center text-3xl font-bold text-navy-950">
           Pre-evaluación de 4 pasos
         </h2>
+        <span
+          aria-hidden
+          className="mx-auto mt-3 block h-1 w-20 rounded-full bg-solar-gradient"
+        />
         <p className="mt-2 text-center text-gray-500">
           Completa los 4 pasos y tu solicitud entrará a la cola operativa de Apex Solar.
         </p>
@@ -240,14 +243,14 @@ export default function QuoteForm() {
         </ol>
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-gray-200">
           <motion.div
-            className="h-full bg-solar-500"
+            className="energy-flow h-full rounded-full bg-solar-gradient shadow-[0_0_10px_rgba(245,158,11,0.6)]"
             initial={false}
             animate={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           />
         </div>
 
-        <div className="mt-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="mt-4 rounded-2xl border border-solar-500/15 bg-white p-6 shadow-lg shadow-solar-500/5 sm:p-8">
           <div
             key={step}
             className={reduced ? "" : "animate-step-in"}
@@ -267,7 +270,7 @@ export default function QuoteForm() {
                     type="button"
                     onClick={() => update({ propertyType: option })}
                     aria-pressed={form.propertyType === option}
-                    className={`rounded-xl border px-3 py-4 text-sm font-medium transition ${
+                    className={`option-tap rounded-xl border px-3 py-4 text-sm font-medium transition ${
                       form.propertyType === option
                         ? "border-solar-500 bg-solar-500/10 text-navy-950"
                         : "border-gray-200 text-gray-700 hover:border-gray-300"
@@ -346,7 +349,7 @@ export default function QuoteForm() {
                       type="button"
                       onClick={() => update({ budget: option })}
                       aria-pressed={form.budget === option}
-                      className={`rounded-lg border px-3 py-2.5 text-sm font-medium transition ${
+                      className={`option-tap rounded-lg border px-3 py-2.5 text-sm font-medium transition ${
                         form.budget === option
                           ? "border-solar-500 bg-solar-500/10 text-navy-950"
                           : "border-gray-200 text-gray-700 hover:border-gray-300"
@@ -375,7 +378,7 @@ export default function QuoteForm() {
                     type="button"
                     onClick={() => update({ timeline: option })}
                     aria-pressed={form.timeline === option}
-                    className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition ${
+                    className={`option-tap flex items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition ${
                       form.timeline === option
                         ? "border-solar-500 bg-solar-500/10 text-navy-950"
                         : "border-gray-200 text-gray-700 hover:border-gray-300"
@@ -481,42 +484,25 @@ export default function QuoteForm() {
           ) : null}
 
           <div className="mt-8 flex items-center justify-between">
-            <motion.button
+            <SolarButton
               type="button"
               onClick={() => goTo(Math.max(step - 1, 0))}
               disabled={step === 0}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-40"
-              whileHover={step === 0 || reduced ? {} : { x: -2 }}
-              whileTap={{ scale: 0.97 }}
+              variant="ghost"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               Atrás
-            </motion.button>
+            </SolarButton>
             {step < STEPS.length - 1 ? (
-              <motion.button
-                type="button"
-                onClick={next}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-navy-950 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-900"
-                whileHover={reduced ? {} : { scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              >
+              <SolarButton type="button" onClick={next} variant="dark">
                 Continuar
                 <ArrowRight className="h-4 w-4" aria-hidden />
-              </motion.button>
+              </SolarButton>
             ) : (
-              <motion.button
-                type="button"
-                onClick={handleSubmit}
-                disabled={submitting}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-solar-500 px-6 py-2.5 text-sm font-semibold text-navy-950 transition hover:bg-solar-400 disabled:opacity-50"
-                whileHover={reduced ? {} : { scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              >
+              <SolarButton type="button" onClick={handleSubmit} disabled={submitting} variant="primary">
                 <Send className="h-4 w-4" aria-hidden />
                 {submitting ? "Enviando…" : "Enviar solicitud"}
-              </motion.button>
+              </SolarButton>
             )}
           </div>
         </div>

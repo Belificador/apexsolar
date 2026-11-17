@@ -36,6 +36,10 @@ export default function Faq() {
       <div className="mx-auto max-w-3xl px-4">
         <Reveal>
           <h2 className="text-center text-3xl font-bold text-navy-950">Preguntas frecuentes</h2>
+          <span
+            aria-hidden
+            className="mx-auto mt-3 block h-1 w-20 rounded-full bg-solar-gradient"
+          />
         </Reveal>
         <Reveal className="mt-10 divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white" delay={0.15}>
           {FAQ_ITEMS.map((item, index) => {
@@ -45,7 +49,7 @@ export default function Faq() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
+                  className="option-tap flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
                   aria-expanded={isOpen}
                 >
                   <span className="font-medium text-navy-950">{item.question}</span>

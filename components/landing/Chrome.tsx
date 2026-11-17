@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Sun } from "lucide-react";
+import SolarButton from "@/components/motion/SolarButton";
 
 export function UrgencyBanner() {
   return (
-    <div className="bg-solar-500 px-4 py-2 text-center text-sm font-medium text-navy-950">
+    <div className="bg-solar-gradient energy-flow px-4 py-2 text-center text-sm font-medium text-navy-950">
       Alta demanda de instalaciones este mes — Cupos técnicos limitados por zona
     </div>
   );
@@ -25,15 +27,16 @@ export function Navbar() {
           Apex Solar
         </Link>
         <div className="flex items-center gap-6 text-sm">
-          <a href="#cotizador" className="hidden sm:inline text-gray-200 hover:text-solar-400">
-            Cotizar
-          </a>
           <a href="#preguntas" className="hidden sm:inline text-gray-200 hover:text-solar-400">
             Preguntas frecuentes
           </a>
-          <Link href="/admin" className="text-xs text-gray-400 hover:text-solar-400">
+          <Link href="/admin" className="hidden text-xs text-gray-400 hover:text-solar-400 md:inline">
             Demo interna (/admin)
           </Link>
+          <SolarButton href="#cotizador" size="sm">
+            <Sun className="h-4 w-4" aria-hidden />
+            Cotizar
+          </SolarButton>
         </div>
       </nav>
     </header>

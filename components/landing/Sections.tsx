@@ -14,15 +14,24 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section className="bg-navy-950 py-16 text-white">
-      <div className="mx-auto max-w-6xl px-4">
+    <section className="relative overflow-hidden bg-navy-950 py-16 text-white">
+      <div
+        aria-hidden
+        className="sun-orb pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.28),transparent_70%)] blur-2xl"
+      />
+      <div aria-hidden className="sun-rays opacity-60" />
+      <div className="relative mx-auto max-w-6xl px-4">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <p className="text-sm font-medium tracking-wide text-solar-500 uppercase">
               Operación transparente
             </p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
-              <KineticTitle text="¿Qué pasa tras enviar tu solicitud?" highlight="solicitud" />
+              <KineticTitle
+                text="¿Qué pasa tras enviar tu solicitud?"
+                highlight="solicitud"
+                highlightClassName="text-solar-gradient"
+              />
             </h2>
             <p className="mt-4 max-w-xl text-gray-300">
               Nuestro equipo operativo revisa cada solicitud con filtros de lugar,
@@ -42,7 +51,7 @@ export function ProcessSection() {
                   className="flex items-start gap-4 rounded-2xl border border-navy-800 bg-navy-900 p-5"
                   whileHover={{ borderColor: "rgba(245, 158, 11, 0.5)" }}
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-solar-500 font-bold text-navy-950">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-solar-gradient font-bold text-navy-950 shadow-[0_0_18px_-2px_rgba(249,115,22,0.6)]">
                     {index + 1}
                   </span>
                   <p className="mt-1.5 text-sm leading-relaxed text-gray-200">{step}</p>

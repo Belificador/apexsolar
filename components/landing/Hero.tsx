@@ -6,11 +6,13 @@ import {
   PiggyBank,
   BatteryCharging,
   ArrowRight,
+  Sun,
 } from "lucide-react";
 import AnimatedCounter from "@/components/motion/AnimatedCounter";
 import SolarParticles from "@/components/motion/SolarParticles";
 import MaskReveal from "@/components/motion/MaskReveal";
 import KineticTitle from "@/components/motion/KineticTitle";
+import SolarButton from "@/components/motion/SolarButton";
 
 const CLAIMS = [
   {
@@ -34,13 +36,20 @@ function SavingsGauge() {
   return (
     <div className="relative h-28 w-28 shrink-0">
       <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
+        <defs>
+          <linearGradient id="solar-gauge-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#fcd34d" />
+            <stop offset="55%" stopColor="#f59e0b" />
+            <stop offset="100%" stopColor="#f97316" />
+          </linearGradient>
+        </defs>
         <circle cx="64" cy="64" r="54" fill="none" stroke="#1e293b" strokeWidth="10" />
         <motion.circle
           cx="64"
           cy="64"
           r="54"
           fill="none"
-          stroke="#f59e0b"
+          stroke="url(#solar-gauge-gradient)"
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -50,13 +59,14 @@ function SavingsGauge() {
           whileInView={{ strokeDashoffset: circumference * (1 - target) }}
           viewport={{ once: true }}
           transition={{ duration: 1.8, ease: "easeOut", delay: 0.4 }}
+          style={{ filter: "drop-shadow(0 0 6px rgba(245,158,11,0.55))" }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <div className="text-2xl font-bold text-white">
           <AnimatedCounter to={80} suffix="%" />
         </div>
-        <p className="text-[10px] text-gray-400">ahorro posible</p>
+        <p className="text-[10px] text-solar-300">ahorro posible</p>
       </div>
     </div>
   );
@@ -73,27 +83,36 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-navy-950 text-white">
-      <SolarParticles />
-      <motion.div
+      <div aria-hidden className="sun-rays" />
+      <div
         aria-hidden
-        className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-solar-500/10 blur-3xl"
-        animate={reduced ? {} : { scale: [1, 1.15, 1], opacity: [0.6, 0.9, 0.6] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="sun-orb pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.34),rgba(249,115,22,0.14)_45%,transparent_70%)] blur-2xl"
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-ember-500/15 via-solar-500/5 to-transparent"
+      />
+      <SolarParticles />
 
       <div className="relative mx-auto max-w-5xl px-4 py-16 text-center">
         <motion.span
           {...fadeUp(0)}
-          className="mb-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-navy-800 px-4 py-1.5 text-xs font-medium"
+          className="mb-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-solar-500/25 bg-navy-900/80 px-4 py-1.5 text-xs font-medium backdrop-blur"
         >
-          <span className="text-solar-400">Pre-evaluación gratuita</span>
+          <Sun className="h-3.5 w-3.5 text-solar-400" aria-hidden />
+          <span className="text-solar-300">Pre-evaluación gratuita</span>
           <span aria-hidden className="h-1 w-1 rounded-full bg-solar-500/70" />
           <span className="text-gray-300">Respuesta del equipo operativo</span>
         </motion.span>
 
         <h1 className="mx-auto max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
           <KineticTitle text="Reduce tu factura eléctrica hasta un" delay={0.15} />{" "}
-          <KineticTitle text="80 %" highlight="80 %" delay={0.3} className="text-solar-500" />{" "}
+          <KineticTitle
+            text="80 %"
+            highlight="80"
+            highlightClassName="text-solar-gradient"
+            delay={0.3}
+          />{" "}
           <KineticTitle text="con energía solar" delay={0.4} />
         </h1>
 
@@ -109,42 +128,37 @@ export default function Hero() {
         >
           {CLAIMS.map((claim) => (
             <li key={claim.text} className="flex items-center gap-2">
-              <claim.icon className="h-4 w-4 shrink-0 text-solar-500" aria-hidden />
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-solar-gradient-soft ring-1 ring-solar-500/25">
+                <claim.icon className="h-3.5 w-3.5 text-solar-400" aria-hidden />
+              </span>
               {claim.text}
             </li>
           ))}
         </motion.ul>
 
         <motion.div {...fadeUp(0.75)}>
-          <motion.a
-            href="#cotizador"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-solar-500 px-7 py-3.5 font-semibold text-navy-950 shadow-lg shadow-solar-500/20"
-            whileHover={reduced ? {} : { scale: 1.04, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          >
+          <SolarButton href="#cotizador" size="lg" className="mt-8">
             Iniciar pre-evaluación gratuita
             <ArrowRight className="h-4 w-4" aria-hidden />
-          </motion.a>
+          </SolarButton>
         </motion.div>
 
-        <motion.div
-          {...fadeUp(0.9)}
-          className="mx-auto mt-14 max-w-4xl"
-        >
-          <MaskReveal
-            src="/img/instalaciontecho.jpeg"
-            alt="Técnicos de Apex Solar instalando paneles solares en un techo"
-            className="aspect-[16/8] w-full rounded-3xl border border-navy-800 shadow-2xl"
-            priority
-            sizes="(max-width: 1024px) 100vw, 896px"
-          />
+        <motion.div {...fadeUp(0.9)} className="mx-auto mt-14 max-w-4xl">
+          <div className="rounded-3xl bg-solar-gradient-soft p-1.5 ring-1 ring-solar-500/20">
+            <MaskReveal
+              src="/img/instalaciontecho.jpeg"
+              alt="Técnicos de Apex Solar instalando paneles solares en un techo"
+              className="aspect-[16/8] w-full rounded-[1.25rem] border border-navy-800 shadow-2xl"
+              priority
+              sizes="(max-width: 1024px) 100vw, 896px"
+            />
+          </div>
         </motion.div>
 
         <div className="mx-auto mt-6 grid max-w-4xl gap-5 text-left md:grid-cols-2">
           <motion.div
             {...fadeUp(1.05)}
-            className="flex items-center gap-4 rounded-2xl border border-navy-800 bg-navy-900 p-5"
+            className="solar-card-lift flex items-center gap-4 rounded-2xl border border-navy-800 bg-navy-900 p-5"
           >
             <SavingsGauge />
             <p className="text-xs leading-relaxed text-gray-400">
@@ -155,9 +169,10 @@ export default function Hero() {
           </motion.div>
           <motion.div
             {...fadeUp(1.15)}
-            className="rounded-2xl border border-navy-800 bg-navy-900 p-5 text-gray-200"
+            className="solar-card-lift rounded-2xl border border-navy-800 bg-navy-900 p-5 text-gray-200"
           >
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-solar-400 shadow-[0_0_8px_2px_rgba(251,191,36,0.5)]" />
               ¿Por qué es obligatoria la pre-evaluación?
             </h2>
             <p className="mt-2 text-xs leading-relaxed">

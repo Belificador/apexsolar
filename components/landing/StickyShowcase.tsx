@@ -40,7 +40,11 @@ export default function StickyShowcase() {
             Nuestro trabajo en campo
           </p>
           <h2 className="mt-2 text-center text-3xl font-bold text-navy-950 sm:text-4xl">
-            <KineticTitle text="Lo que incluye tu instalación" />
+            <KineticTitle
+              text="Lo que incluye tu instalación"
+              highlight="instalación"
+              highlightClassName="text-solar-gradient"
+            />
           </h2>
         </Reveal>
 
@@ -52,7 +56,7 @@ export default function StickyShowcase() {
               style={{ top: `${88 + index * 24}px` }}
             >
               <motion.article
-                className="grid overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl md:grid-cols-2"
+                className="solar-card-lift grid overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl md:grid-cols-2"
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: 60 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -68,7 +72,7 @@ export default function StickyShowcase() {
                   />
                 </div>
                 <div className="flex flex-col justify-center gap-3 p-8">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-solar-500 font-bold text-navy-950">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-solar-gradient font-bold text-navy-950 shadow-[0_0_18px_-2px_rgba(249,115,22,0.6)]">
                     {index + 1}
                   </span>
                   <h3 className="text-2xl font-bold text-navy-950">{card.title}</h3>
@@ -125,7 +129,9 @@ export function EduCards() {
                 whileHover={reduced ? {} : { y: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
-                <card.icon className="h-8 w-8 text-solar-600" aria-hidden />
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-solar-gradient-soft ring-1 ring-solar-500/25">
+                  <card.icon className="h-6 w-6 text-solar-600" aria-hidden />
+                </span>
                 <h3 className="mt-4 text-lg font-semibold text-navy-950">{card.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-700">{card.description}</p>
               </motion.div>
