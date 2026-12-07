@@ -19,7 +19,7 @@ interface LeadTableProps {
 
 function MobileCard({ lead, onStatusChange, onOpen }: Omit<LeadTableProps, "leads"> & { lead: Lead }) {
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+    <article className="clay-card-soft p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-semibold text-navy-950">{lead.fullName}</p>
@@ -65,7 +65,7 @@ function ManageButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-navy-800 px-3 py-1.5 text-sm font-medium text-navy-950 transition hover:bg-gray-50"
+      className="clay-btn-dark px-3 py-1.5 text-sm font-medium"
     >
       Gestionar / Guiones
     </button>
@@ -75,16 +75,16 @@ function ManageButton({ onClick }: { onClick: () => void }) {
 export default function LeadTable({ leads, onStatusChange, onOpen }: LeadTableProps) {
   if (leads.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">
+      <div className="clay-card-soft border border-dashed border-clay-shadow/30 p-10 text-center text-sm text-slate-500">
         Ningún lead coincide con los filtros aplicados. Ajusta los criterios de búsqueda.
       </div>
     );
   }
   return (
     <>
-      <div className="hidden md:block overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="clay-card hidden overflow-x-auto md:block">
         <table className="min-w-full divide-y divide-gray-200 text-sm">
-          <thead className="bg-gray-50 text-left text-xs font-semibold tracking-wide text-gray-500 uppercase">
+          <thead className="bg-clay-surface-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
             <tr>
               <th scope="col" className="px-4 py-3">Cliente</th>
               <th scope="col" className="px-4 py-3">Lugar</th>
@@ -99,7 +99,7 @@ export default function LeadTable({ leads, onStatusChange, onOpen }: LeadTablePr
           </thead>
           <tbody className="divide-y divide-gray-100">
             {leads.map((lead) => (
-              <tr key={lead.id} className="hover:bg-gray-50">
+              <tr key={lead.id} className="transition hover:bg-solar-500/5">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
                     <div>

@@ -15,6 +15,7 @@ import type { Lead } from "@/lib/leads";
 import { STATUS_LABELS, exportLeadsJson } from "@/lib/leads";
 import { buildDirectFormUrl } from "@/lib/scripts";
 import KpiCards from "@/components/admin/KpiCards";
+import ThemeToggle from "@/components/theme/ThemeToggle";
 
 interface AdminHeaderProps {
   leads: Lead[];
@@ -42,12 +43,12 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
       setLinkCopied(true);
       setTimeout(() => setLinkCopied(false), 2000);
     } catch {
-      window.prompt("Copia el enlace directo del formulario:", formUrl);
+      window.prompt("Copia el enlace directo del configurador:", formUrl);
     }
   }
 
   return (
-    <header className="border-b border-navy-800/40 bg-navy-950 text-white">
+    <header className="relative overflow-hidden border-b border-white/10 bg-navy-950 text-white">
       <div className="mx-auto max-w-7xl px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -58,10 +59,11 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <ThemeToggle />
             <button
               type="button"
               onClick={copyFormLink}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-navy-800 px-3 py-2 text-sm text-gray-200 transition hover:bg-navy-900"
+              className="clay-btn-dark px-3 py-2 text-sm"
             >
               {linkCopied ? (
                 <>
@@ -71,7 +73,7 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
               ) : (
                 <>
                   <Link2 className="h-4 w-4" aria-hidden />
-                  Copiar enlace del formulario
+                  Copiar enlace del configurador
                 </>
               )}
             </button>
@@ -79,7 +81,7 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
               type="button"
               onClick={downloadExport}
               disabled={leads.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-navy-800 px-3 py-2 text-sm text-gray-200 transition hover:bg-navy-900 disabled:opacity-40"
+              className="clay-btn-dark px-3 py-2 text-sm disabled:opacity-40"
             >
               <Download className="h-4 w-4" aria-hidden />
               Exportar JSON
@@ -87,14 +89,14 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
             <button
               type="button"
               onClick={onResetDemo}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-navy-800 px-3 py-2 text-sm text-gray-200 transition hover:bg-navy-900"
+              className="clay-btn-dark px-3 py-2 text-sm"
             >
               <RotateCcw className="h-4 w-4" aria-hidden />
               Restablecer Datos Demo
             </button>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-solar-500 px-3 py-2 text-sm font-semibold text-navy-950 transition hover:bg-solar-400"
+              className="clay-btn px-3 py-2 text-sm"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               Volver a la Landing Pública
@@ -122,7 +124,7 @@ export default function AdminHeader({ leads, syncing, onResetDemo }: AdminHeader
 
 export function EmptyState({ onLoadDemo }: { onLoadDemo: () => void }) {
   return (
-    <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
+    <div className="clay-card-soft border border-dashed border-clay-shadow/30 p-12 text-center">
       <p className="text-lg font-semibold text-navy-950">No hay leads registrados</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-gray-500">
         El panel está vacío porque se eliminaron todos los registros. Puedes cargar datos
@@ -132,14 +134,14 @@ export function EmptyState({ onLoadDemo }: { onLoadDemo: () => void }) {
         <button
           type="button"
           onClick={onLoadDemo}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-solar-500 px-4 py-2 text-sm font-semibold text-navy-950 transition hover:bg-solar-400"
+          className="clay-btn px-4 py-2 text-sm"
         >
           <RotateCcw className="h-4 w-4" aria-hidden />
           Cargar datos de demostración
         </button>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+          className="clay-btn-dark px-4 py-2 text-sm"
         >
           Ir a la landing pública
         </Link>

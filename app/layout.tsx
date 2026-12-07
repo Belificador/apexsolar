@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import SunClickEffect from "@/components/motion/SunClickEffect";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Apex Solar — Energía solar con hasta 80 % de ahorro",
+  title: "Apex Solar — Configura tu sistema solar y ahorra hasta 80 %",
   description:
-    "Solicita tu pre-evaluación gratuita de paneles solares. Ahorro de hasta el 80 % en electricidad, respaldo energético y 25 años de garantía. Proyecto demo de SA Studio.",
+    "Configura tu sistema solar, estima el ahorro, revisa el financiamiento con Cashea y rastrea tu proyecto. Apex Solar: energía fotovoltaica en Venezuela. Proyecto demo de SA Studio.",
   openGraph: {
-    title: "Apex Solar — Energía solar con hasta 80 % de ahorro",
+    title: "Apex Solar — Configura tu sistema solar y ahorra hasta 80 %",
     description:
-      "Pre-evaluación gratuita de paneles solares: ahorro, respaldo energético y 25 años de garantía. Proyecto demo de SA Studio.",
+      "Configurador solar, ahorro estimado, Cashea y rastreo de proyecto. Proyecto demo de SA Studio.",
     type: "website",
     locale: "es",
   },
@@ -32,9 +31,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("apex-theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <SunClickEffect />
         {children}
       </body>
     </html>

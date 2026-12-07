@@ -8,33 +8,44 @@ Proyecto estrella de portafolio de **SA Studio**: aplicación Next.js de dos rut
 
 | Ruta | Descripción |
 | --- | --- |
-| `/` | Landing pública: narrativa de alta demanda, hero educativo, cotizador de 4 pasos, FAQ y footer con crédito de SA Studio. |
-| `/formulario` | Ruta directa al cotizador de 4 pasos, sin narrativa ni scroll: el operador puede enviarla por WhatsApp para que el cliente complete la pre-evaluación sin pasar por la landing. |
-| `/admin` | Panel del personal operativo: PIN de demo, KPIs, filtros en tiempo real (ciudad, presupuesto, fecha, estado), tabla con gestión de estado y drawer con 3 guiones de WhatsApp + envío del enlace directo del formulario. |
+| `/` | Landing pública: narrativa de alta demanda, hero educativo, configurador solar, tracking, FAQ y footer con crédito de SA Studio. |
+| `/formulario` | Ruta directa al configurador solar, sin narrativa ni scroll: el operador puede enviarla por WhatsApp para que el cliente configure su sistema y complete la pre-evaluación sin pasar por la landing. |
+| `/admin` | Panel del personal operativo: PIN de demo, KPIs, filtros en tiempo real (ciudad, presupuesto, fecha, estado), tabla con gestión de estado y drawer con 3 guiones de WhatsApp + envío del enlace directo al configurador. |
 
 ## Stack
 
 - Next.js 15 (App Router) + React 19 + TypeScript
 - Tailwind CSS v4 (configuración CSS-first en `app/globals.css`)
 - `lucide-react` para iconografía
-- Persistencia: `localStorage` (clave `apex_solar_leads`) con `schemaVersion`
+- Persistencia: `localStorage` (claves `apex_solar_leads`, `apex_solar_tracking`) con `schemaVersion`
+- Tema claro/oscuro con toggle `sol/luna`, persistido en `apex-theme` y con fallback a `prefers-color-scheme`
 - Versiones exactas fijadas en `package.json` + lockfile comprometido
 
 ## Arquitectura
 
 ```
-lib/leads.ts              Única frontera de datos: tipos, enums, computePriority,
+lib/leads.ts              Única frontera de datos de leads: tipos, enums, computePriority,
                           CRUD async-shaped, cuarentena de datos corruptos, seed demo,
                           handoff por URL, export JSON, borrador del cotizador.
+lib/solar.ts              Motor puro de perfiles, zonas y cotización solar (kWp, paneles,
+                          m², componentes, Cashea, ahorro y ROI) + validación de datos.
+lib/tracking.ts           Persistencia versionada del tracking (apex_solar_tracking),
+                          demos APX-001/002/003 y avance de etapas.
+data/zonas-ve.json        Zonas de Venezuela y producción de referencia por kWp.
+data/solar-kits.json      Perfiles de consumo, costos de componentes y factores de sistema.
 lib/scripts.ts            3 plantillas de WhatsApp con tokens {{name}}/{{city}} y
                           deep-links wa.me.
-components/landing/       Banner, Navbar/Footer, Hero, secciones, FAQ, QuoteForm
-                          (único componente cliente de la landing).
+components/landing/       Banner, Navbar/Footer, Cintillo, Hero, secciones, FAQ,
+                          SolarExperience, TrackingSection.
+components/solar/         SystemPicker, SolarConfigurator, SystemVisual.
+components/ui/clay/       Primitivas clay (tarjetas, botones, badges, inputs).
+components/theme/        ThemeToggle con persistencia y sincronización entre pestañas.
 components/admin/         PinGate, AdminHeader (KPIs + export + reset), FilterBar,
                           LeadTable (tabla desktop / tarjetas móvil), LeadDrawer.
-app/page.tsx              Server Component (SEO + composición).
+app/page.tsx              Server Component (SEO + composición con configurador y tracking).
 app/admin/page.tsx        Cliente: gate de hidratación, sincronización cross-tab
                           (evento storage + focus), import de leads por URL.
+app/formulario/page.tsx   Configurador directo reutilizable por el equipo operativo.
 ```
 
 Reglas clave:
@@ -64,6 +75,9 @@ limpia la URL. La sincronización entre pestañas del mismo navegador es en vivo
 - El panel siembra 5 leads ficticios etiquetados `DEMO` la primera vez;
   "Restablecer Datos Demo" repone esos 5 y **conserva** los leads reales.
 - "Exportar JSON" descarga todos los leads del navegador.
+- Tracking demo: `APX-001` (Caracas/Casa), `APX-002` (Valencia/Comercio) y
+  `APX-003` (Maracaibo/Industria). El botón "Simular Avance de Etapa (Modo Demo)"
+  persiste el progreso en `apex_solar_tracking` y sincroniza entre pestañas.
 
 ## Desarrollo
 
@@ -76,7 +90,8 @@ npm run build
 
 ## Limitaciones conocidas
 
-- El contenido y las afirmaciones comerciales son ficticios (aviso en el footer).
+- El contenido, precios, ahorros, irradiación y términos de Cashea son ficticios o de
+  referencia para demostración (avisos en la UI y en el footer).
 - La persistencia es local al navegador; la migración a KV/Supabase está
   preparada porque toda la capa de datos está aislada y con API asíncrona.
 - No hay notificación push al negocio al recibir leads (siguiente paso).

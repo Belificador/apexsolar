@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { X, Copy, Check, MessageCircle, ShieldQuestion, Link2, Send } from "lucide-react";
 import type { Lead } from "@/lib/leads";
 import {
@@ -44,7 +45,7 @@ function ScriptCard({ lead, script }: { lead: Lead; script: (typeof WHATSAPP_SCR
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+    <div className="clay-card-soft p-4">
       <div className="flex items-center justify-between gap-2">
         <h4 className="text-sm font-semibold text-navy-950">{script.title}</h4>
         <a
@@ -61,7 +62,7 @@ function ScriptCard({ lead, script }: { lead: Lead; script: (typeof WHATSAPP_SCR
       <button
         type="button"
         onClick={copy}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-100"
+        className="clay-btn px-2.5 py-1.5 text-xs"
       >
         {copied ? (
           <>
@@ -96,33 +97,33 @@ function DirectFormCard({ lead }: { lead: Lead }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt("Copia el enlace del formulario:", formUrl);
+      window.prompt("Copia el enlace del configurador:", formUrl);
     }
   }
 
   return (
-    <section className="rounded-xl border border-solar-300 bg-solar-500/5 p-4">
+    <section className="clay-card-soft ring-1 ring-solar-500/20 p-4">
       <h4 className="flex items-center gap-1.5 text-sm font-semibold text-navy-950">
         <Link2 className="h-4 w-4 text-solar-600" aria-hidden />
-        Ruta directa del formulario
+        Ruta directa al configurador
       </h4>
-      <p className="mt-1.5 text-xs leading-relaxed text-gray-600">
+      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
         Envía este enlace si el cliente prefiere no navegar la página principal: abre
-        el formulario de 4 pasos de inmediato.
+        el configurador solar de inmediato.
       </p>
       <div className="mt-3 flex gap-2">
         <input
           readOnly
           value={formUrl}
           onFocus={(event) => event.currentTarget.select()}
-          aria-label="Enlace directo al formulario de pre-evaluación"
-          className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-700"
+          aria-label="Enlace directo al configurador solar"
+          className="clay-input min-w-0 flex-1 px-2.5 py-1.5 text-xs"
         />
         <button
           type="button"
           onClick={copy}
           disabled={!formUrl}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-100 disabled:opacity-50"
+          className="clay-btn-dark shrink-0 px-2.5 py-1.5 text-xs disabled:opacity-50"
         >
           {copied ? (
             <>
@@ -145,7 +146,7 @@ function DirectFormCard({ lead }: { lead: Lead }) {
         className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-green-500 aria-disabled:pointer-events-none aria-disabled:opacity-50"
       >
         <Send className="h-3.5 w-3.5" aria-hidden />
-        Enviar formulario por WhatsApp a {lead.fullName.split(" ")[0]}
+        Enviar configurador por WhatsApp a {lead.fullName.split(" ")[0]}
       </a>
     </section>
   );
@@ -171,10 +172,10 @@ export default function LeadDrawer({ lead, onClose, onStatusChange }: LeadDrawer
       onClick={onClose}
     >
       <aside
-        className="h-full w-full max-w-lg overflow-y-auto bg-white shadow-xl"
+        className="h-full w-full max-w-lg overflow-y-auto bg-clay-bg shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="sticky top-0 flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-5 py-4">
+        <div className="sticky top-0 flex items-start justify-between gap-3 border-b border-clay-shadow/15 bg-clay-surface px-5 py-4">
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-bold text-navy-950">{lead.fullName}</h3>
@@ -191,7 +192,7 @@ export default function LeadDrawer({ lead, onClose, onStatusChange }: LeadDrawer
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-gray-500 transition hover:bg-gray-100"
+            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-solar-500/10"
             aria-label="Cerrar panel de detalles"
           >
             <X className="h-5 w-5" aria-hidden />
@@ -201,7 +202,7 @@ export default function LeadDrawer({ lead, onClose, onStatusChange }: LeadDrawer
         <div className="space-y-5 px-5 py-5">
           <section>
             <h4 className="text-sm font-semibold text-navy-950">Detalles del prospecto</h4>
-            <dl className="mt-2 divide-y divide-gray-100 rounded-xl border border-gray-200">
+            <dl className="clay-inset mt-2 divide-y divide-clay-shadow/15">
               {details.map((detail) => (
                 <div key={detail.label} className="flex justify-between gap-3 px-4 py-2.5 text-sm">
                   <dt className="text-gray-500">{detail.label}</dt>
@@ -211,12 +212,46 @@ export default function LeadDrawer({ lead, onClose, onStatusChange }: LeadDrawer
             </dl>
           </section>
 
+          {lead.systemSummary || lead.projectCode || typeof lead.estimatedUsd === "number" ? (
+            <section className="clay-card-soft p-4">
+              <h4 className="text-sm font-semibold text-navy-950">Proyecto solar configurado</h4>
+              <dl className="mt-2 space-y-2 text-xs">
+                {lead.projectCode ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-slate-500">Código de rastreo</dt>
+                    <dd className="font-mono font-bold text-solar-600">{lead.projectCode}</dd>
+                  </div>
+                ) : null}
+                {lead.systemSummary ? (
+                  <div>
+                    <dt className="text-slate-500">Sistema</dt>
+                    <dd className="mt-0.5 font-medium leading-relaxed text-navy-950">{lead.systemSummary}</dd>
+                  </div>
+                ) : null}
+                {typeof lead.estimatedUsd === "number" ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-slate-500">Inversión estimada</dt>
+                    <dd className="font-bold text-navy-950">{formatMoney(lead.estimatedUsd)} USD</dd>
+                  </div>
+                ) : null}
+              </dl>
+              {lead.projectCode ? (
+                <Link
+                  href="/#rastreo"
+                  className="mt-3 inline-flex text-xs font-semibold text-solar-600 underline underline-offset-4"
+                >
+                  Abrir Rastreo en Vivo
+                </Link>
+              ) : null}
+            </section>
+          ) : null}
+
           <section>
             <h4 className="flex items-center gap-1.5 text-sm font-semibold text-navy-950">
               <ShieldQuestion className="h-4 w-4 text-solar-600" aria-hidden />
               Reglas locales de prioridad
             </h4>
-            <p className="mt-2 rounded-lg bg-gray-50 px-3 py-2 text-xs leading-relaxed text-gray-600">
+            <p className="clay-inset mt-2 px-3 py-2 text-xs leading-relaxed text-slate-600">
               {priorityRationale(lead)}
             </p>
           </section>

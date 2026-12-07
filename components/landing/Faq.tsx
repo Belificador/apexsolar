@@ -32,7 +32,7 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduced = useReducedMotion();
   return (
-    <section id="preguntas" className="bg-gray-50 py-16">
+    <section id="preguntas" className="bg-[#f7f1e8] py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4">
         <Reveal>
           <h2 className="text-center text-3xl font-bold text-navy-950">Preguntas frecuentes</h2>
@@ -41,7 +41,7 @@ export default function Faq() {
             className="mx-auto mt-3 block h-1 w-20 rounded-full bg-solar-gradient"
           />
         </Reveal>
-        <Reveal className="mt-10 divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white" delay={0.15}>
+        <Reveal className="clay-card mt-10 divide-y divide-clay-shadow/15 overflow-hidden" delay={0.15}>
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -49,7 +49,7 @@ export default function Faq() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="option-tap flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
+                  className="option-tap flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition hover:bg-solar-500/5"
                   aria-expanded={isOpen}
                 >
                   <span className="font-medium text-navy-950">{item.question}</span>

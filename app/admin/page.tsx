@@ -115,7 +115,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-clay-bg">
       <AdminHeader
         leads={leads}
         syncing={syncing}
@@ -125,7 +125,7 @@ export default function AdminPage() {
         {handoffNotice ? (
           <p
             role="status"
-            className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+            className="clay-card-soft border border-save-500/20 px-4 py-3 text-sm text-save-500"
           >
             {handoffNotice}
           </p>
@@ -157,7 +157,7 @@ export default function AdminPage() {
           onClick={() => setResetConfirmOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            className="clay-card w-full max-w-md p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <h3 className="text-lg font-bold text-navy-950">Restablecer Datos Demo</h3>
@@ -170,14 +170,14 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => setResetConfirmOpen(false)}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                className="clay-btn-dark px-4 py-2 text-sm"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={handleResetDemo}
-                className="rounded-lg bg-solar-500 px-4 py-2 text-sm font-semibold text-navy-950 transition hover:bg-solar-400"
+                className="clay-btn px-4 py-2 text-sm"
               >
                 Restablecer
               </button>

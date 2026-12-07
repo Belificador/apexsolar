@@ -46,7 +46,7 @@ export default function KpiCards({ leads }: KpiCardsProps) {
       {cards.map((card) => (
         <div
           key={card.label}
-          className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+          className="clay-card-soft p-5"
           title={card.hint}
         >
           <div className="flex items-center gap-2 text-sm text-gray-500">

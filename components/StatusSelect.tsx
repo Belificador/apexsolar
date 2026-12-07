@@ -17,7 +17,7 @@ export default function StatusSelect({ value, onChange, disabled, label }: Statu
         value={value}
         onChange={(event) => onChange(event.target.value as LeadStatus)}
         disabled={disabled}
-        className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-navy-950 focus:border-solar-500 focus:ring-1 focus:ring-solar-500 focus:outline-none disabled:opacity-50"
+        className="clay-input w-auto px-2 py-1.5 text-sm disabled:opacity-50"
         aria-label="Estado operativo del lead"
       >
         {STATUS_OPTIONS.map((status) => (

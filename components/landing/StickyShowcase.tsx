@@ -33,7 +33,7 @@ const CARDS = [
 export default function StickyShowcase() {
   const reduced = useReducedMotion();
   return (
-    <section className="bg-gray-50 py-20">
+    <section className="bg-clay-bg py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4">
         <Reveal>
           <p className="text-center text-sm font-medium tracking-wide text-solar-600 uppercase">
@@ -56,7 +56,7 @@ export default function StickyShowcase() {
               style={{ top: `${88 + index * 24}px` }}
             >
               <motion.article
-                className="solar-card-lift grid overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl md:grid-cols-2"
+                className="showcase-card solar-card-lift grid overflow-hidden rounded-[28px] border border-white/70 bg-clay-surface shadow-[18px_18px_50px_rgba(166,150,130,0.24),-18px_-18px_50px_rgba(255,255,255,0.82)] md:grid-cols-2"
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: 60 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -72,7 +72,7 @@ export default function StickyShowcase() {
                   />
                 </div>
                 <div className="flex flex-col justify-center gap-3 p-8">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-solar-gradient font-bold text-navy-950 shadow-[0_0_18px_-2px_rgba(249,115,22,0.6)]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-solar-gradient font-bold text-navy-950 shadow-[0_8px_18px_-8px_rgba(249,115,22,0.7)]">
                     {index + 1}
                   </span>
                   <h3 className="text-2xl font-bold text-navy-950">{card.title}</h3>
@@ -111,7 +111,7 @@ const EDU_CARDS = [
 export function EduCards() {
   const reduced = useReducedMotion();
   return (
-    <section className="bg-white py-16">
+    <section className="bg-clay-surface py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4">
         <Reveal>
           <h2 className="text-center text-3xl font-bold text-navy-950">
@@ -125,11 +125,11 @@ export function EduCards() {
           {EDU_CARDS.map((card) => (
             <RevealItem key={card.title} as="article">
               <motion.div
-                className="h-full rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-sm transition-shadow hover:shadow-md"
+                className="clay-card-soft h-full p-6 transition-transform hover:-translate-y-1"
                 whileHover={reduced ? {} : { y: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-solar-gradient-soft ring-1 ring-solar-500/25">
+                <span className="clay-inset inline-flex h-11 w-11 items-center justify-center rounded-2xl">
                   <card.icon className="h-6 w-6 text-solar-600" aria-hidden />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold text-navy-950">{card.title}</h3>

@@ -31,13 +31,12 @@ interface FilterBarProps {
   cities: string[];
 }
 
-const selectClass =
-  "rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-navy-950 focus:border-solar-500 focus:ring-1 focus:ring-solar-500 focus:outline-none";
+const selectClass = "clay-input py-2";
 
 export default function FilterBar({ filters, onChange, cities }: FilterBarProps) {
   const update = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
   return (
-    <div className="grid gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:grid-cols-4">
+    <div className="clay-card grid gap-3 p-4 md:grid-cols-4">
       <label className="relative block">
         <span className="mb-1 block text-xs font-medium text-gray-500">
           Lugar / Ciudad

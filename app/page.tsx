@@ -1,6 +1,7 @@
-import { UrgencyBanner, Navbar, Footer } from "@/components/landing/Chrome";
+import { Cintillo, Footer, Navbar, UrgencyBanner } from "@/components/landing/Chrome";
 import Hero from "@/components/landing/Hero";
-import QuoteForm from "@/components/landing/QuoteForm";
+import SolarExperience from "@/components/landing/SolarExperience";
+import TrackingSection from "@/components/landing/TrackingSection";
 import StickyShowcase, { EduCards } from "@/components/landing/StickyShowcase";
 import { ProcessSection } from "@/components/landing/Sections";
 import TrustMarquee from "@/components/landing/TrustMarquee";
@@ -17,12 +18,14 @@ export default function LandingPage() {
       <main className="flex-1">
         <Hero />
         <TrustMarquee />
-        <QuoteForm />
+        <SolarExperience />
+        <TrackingSection />
+        <ProcessSection />
         <StickyShowcase />
         <EduCards />
-        <ProcessSection />
         <Faq />
       </main>
+      <Cintillo />
       <Footer />
     </SmoothScroll>
   );

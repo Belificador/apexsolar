@@ -14,7 +14,7 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section className="relative overflow-hidden bg-[#fffdf7] py-16 text-navy-950">
+    <section id="proceso" className="relative overflow-hidden bg-clay-surface py-16 text-navy-950 sm:py-20">
       <div
         aria-hidden
         className="sun-orb pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(252,211,77,0.5),transparent_70%)] blur-2xl"
@@ -40,7 +40,7 @@ export function ProcessSection() {
             <MaskReveal
               src="/img/serviciotecnico.jpeg"
               alt="Especialista operativo de Apex Solar gestionando solicitudes de clientes"
-              className="mt-8 aspect-[4/3] w-full rounded-2xl border border-white shadow-xl shadow-solar-500/10"
+              className="mt-8 aspect-[4/3] w-full rounded-[22px] border border-white/70 shadow-xl shadow-clay-shadow/15"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </Reveal>
@@ -48,10 +48,10 @@ export function ProcessSection() {
             {STEPS.map((step, index) => (
               <RevealItem key={index}>
                 <motion.div
-                  className="flex items-start gap-4 rounded-2xl border border-solar-500/20 bg-white/90 p-5 shadow-sm shadow-solar-500/5"
+                  className="process-card flex items-start gap-4 rounded-[22px] border border-white/70 bg-clay-surface p-5 shadow-[8px_8px_24px_rgba(166,150,130,0.18),-8px_-8px_24px_rgba(255,255,255,0.8)]"
                   whileHover={{ borderColor: "rgba(245, 158, 11, 0.55)", y: -2 }}
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-solar-gradient font-bold text-navy-950 shadow-[0_0_18px_-2px_rgba(249,115,22,0.6)]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-solar-gradient font-bold text-navy-950 shadow-[0_8px_18px_-8px_rgba(249,115,22,0.7)]">
                     {index + 1}
                   </span>
                   <p className="mt-1.5 text-sm leading-relaxed text-gray-700">{step}</p>

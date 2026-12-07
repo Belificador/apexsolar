@@ -11,7 +11,9 @@ export const WHATSAPP_SCRIPTS: WhatsappScript[] = [
     id: "first_contact",
     title: "Primer contacto",
     body: (lead) =>
-      `Hola ${lead.fullName}, le escribe el equipo de Apex Solar. Recibimos su solicitud de pre-evaluación para un sistema de paneles solares en ${lead.city} (tipo de inmueble: ${PROPERTY_LABELS[lead.propertyType]}, presupuesto de referencia: ${BUDGET_LABELS[lead.budget]}).\n\nUn asesor técnico puede revisar su caso y enviarle una propuesta sin compromiso. ¿Le resulta bien si coordinamos una llamada breve en las próximas horas?`,
+      `Hola ${lead.fullName}, le escribe el equipo de Apex Solar. Recibimos su solicitud de configuración para un sistema de paneles solares en ${lead.city} (tipo de inmueble: ${PROPERTY_LABELS[lead.propertyType]}, presupuesto de referencia: ${BUDGET_LABELS[lead.budget]}).${
+        lead.systemSummary ? `\n\nSistema de interés: ${lead.systemSummary}.` : ""
+      }\n\nUn asesor técnico puede revisar su caso y enviarle una propuesta sin compromiso. ¿Le resulta bien si coordinamos una llamada breve en las próximas horas?`,
   },
   {
     id: "visit_coordination",
@@ -37,17 +39,17 @@ export function buildWhatsappDeepLink(lead: Lead, script: WhatsappScript): strin
   return `https://wa.me/${phone}?text=${text}`;
 }
 
-/** Ruta pública del formulario directo (sin pasar por la landing). */
+/** Ruta pública del configurador directo (sin pasar por la landing). */
 export const DIRECT_FORM_PATH = "/formulario";
 
-/** Enlace absoluto del formulario a partir del origen actual. */
+/** Enlace absoluto del configurador a partir del origen actual. */
 export function buildDirectFormUrl(origin: string): string {
   return `${origin.replace(/\/$/, "")}${DIRECT_FORM_PATH}`;
 }
 
 export function buildFormInviteMessage(lead: Lead, origin: string): string {
   const url = buildDirectFormUrl(origin);
-  return `Hola ${lead.fullName}, le escribe el equipo de Apex Solar. Para avanzar con su pre-evaluación de paneles solares en ${lead.city}, puede completar el formulario directo aquí (4 pasos, sin costo y sin compromiso):\n\n${url}\n\nAsí su solicitud entra de inmediato a la cola del equipo operativo.`;
+  return `Hola ${lead.fullName}, le escribe el equipo de Apex Solar. Para avanzar con su pre-evaluación de paneles solares en ${lead.city}, puede completar el configurador directo aquí (sin costo y sin compromiso):\n\n${url}\n\nAsí su solicitud entra de inmediato a la cola del equipo operativo.`;
 }
 
 export function buildFormInviteDeepLink(lead: Lead, origin: string): string {

@@ -18,8 +18,8 @@ export default function PinGate({ onUnlock }: { onUnlock: () => void }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy-950 px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-navy-800 bg-navy-900 p-8 text-white">
+    <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_50%_0%,#162033_0%,#0f172a_60%)] px-4">
+      <div className="clay-dark w-full max-w-sm p-8 text-white">
         <Lock className="h-10 w-10 text-solar-500" aria-hidden />
         <h1 className="mt-4 text-xl font-bold">Acceso Personal Operativo</h1>
         <p className="mt-1 text-sm text-gray-400">
@@ -48,7 +48,7 @@ export default function PinGate({ onUnlock }: { onUnlock: () => void }) {
                   setError(false);
                 }}
                 placeholder="••••"
-                className={`w-full rounded-lg border bg-navy-950 px-9 py-2.5 text-sm tracking-widest focus:ring-1 focus:ring-solar-500 focus:outline-none ${
+                className={`clay-input-dark pl-9 tracking-widest ${
                   error ? "border-red-400" : "border-navy-800"
                 }`}
                 aria-label="PIN de acceso"
@@ -60,14 +60,14 @@ export default function PinGate({ onUnlock }: { onUnlock: () => void }) {
               </span>
             ) : null}
           </label>
-          <p className="mt-3 rounded-lg bg-navy-950 px-3 py-2 text-xs text-gray-400">
+          <p className="clay-dark-inset mt-3 px-3 py-2 text-xs text-slate-400">
             Demo — PIN: <span className="font-mono font-semibold text-solar-400">{ADMIN_PIN}</span>{" "}
             (control de acceso de demostración, no seguridad real). También puedes usar{" "}
             <code className="font-mono text-solar-400">/admin?demo=1</code> para omitirlo.
           </p>
           <button
             type="submit"
-            className="mt-4 w-full rounded-lg bg-solar-500 py-2.5 font-semibold text-navy-950 transition hover:bg-solar-400"
+            className="clay-btn mt-4 w-full py-2.5"
           >
             Entrar al panel
           </button>

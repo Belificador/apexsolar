@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "moneda": "USD",
+  "aviso": "Precios, ahorros y plazos estimados de demostración. No constituyen una oferta comercial ni una cotización vinculante.",
+  "cashea": {
+    "inicialPct": 0.3,
+    "cuotas": 3,
+    "interesPct": 0
+  },
+  "paneles": {
+    "potenciaW": 550,
+    "areaM2": 2.6
+  },
+  "llaveEnManoPct": 0.06,
+  "componentes": {
+    "panelUsd": 210,
+    "inversorUsdKwp": 280,
+    "estructuraUsdPanel": 45,
+    "bateriaUsdKwh": 430,
+    "instalacionUsdKwp": 190,
+    "proteccionesUsd": 380
+  },
+  "sistemas": {
+    "ongrid": {
+      "etiqueta": "On-Grid",
+      "descripcion": "Ahorro directo con la red eléctrica, sin respaldo.",
+      "factorCosto": 1,
+      "bateriaKwh": 0,
+      "cobertura": 0.8,
+      "dias": 2
+    },
+    "hibrido": {
+      "etiqueta": "Híbrido con batería",
+      "descripcion": "Ahorro más respaldo para cargas críticas.",
+      "factorCosto": 1.15,
+      "bateriaKwh": 5,
+      "cobertura": 0.85,
+      "dias": 4
+    },
+    "offgrid": {
+      "etiqueta": "Off-Grid / Independencia",
+      "descripcion": "Respaldo completo e independencia de la red.",
+      "factorCosto": 1.35,
+      "bateriaKwh": 15,
+      "cobertura": 1,
+      "dias": 6
+    }
+  },
+  "perfiles": [
+    {
+      "id": "casa-esencial",
+      "nombre": "Casa · Esencial",
+      "descripcion": "Consumo base de una vivienda pequeña o apartamento.",
+      "tipoPropiedad": "house",
+      "consumoMensualKwh": { "min": 120, "max": 280 },
+      "facturaUsdMes": { "min": 12, "max": 28 }
+    },
+    {
+      "id": "casa-familiar",
+      "nombre": "Casa · Familiar",
+      "descripcion": "Vivienda familiar con aire acondicionado y electrodomésticos.",
+      "tipoPropiedad": "house",
+      "consumoMensualKwh": { "min": 280, "max": 600 },
+      "facturaUsdMes": { "min": 28, "max": 60 }
+    },
+    {
+      "id": "casa-alto",
+      "nombre": "Casa · Alto consumo",
+      "descripcion": "Vivienda con varios equipos de alto consumo y uso continuo.",
+      "tipoPropiedad": "house",
+      "consumoMensualKwh": { "min": 600, "max": 1200 },
+      "facturaUsdMes": { "min": 60, "max": 120 }
+    },
+    {
+      "id": "comercio-basico",
+      "nombre": "Comercio · Básico",
+      "descripcion": "Local, oficina o consultorio con carga moderada.",
+      "tipoPropiedad": "business",
+      "consumoMensualKwh": { "min": 700, "max": 1600 },
+      "facturaUsdMes": { "min": 70, "max": 160 }
+    },
+    {
+      "id": "comercio-medio",
+      "nombre": "Comercio · Mediano",
+      "descripcion": "Comercio con refrigeración, iluminación y atención al público.",
+      "tipoPropiedad": "business",
+      "consumoMensualKwh": { "min": 1600, "max": 3500 },
+      "facturaUsdMes": { "min": 160, "max": 350 }
+    },
+    {
+      "id": "comercio-alto",
+      "nombre": "Comercio · Alto consumo",
+      "descripcion": "Operación comercial intensiva o cadena con varias cargas.",
+      "tipoPropiedad": "business",
+      "consumoMensualKwh": { "min": 3500, "max": 7000 },
+      "facturaUsdMes": { "min": 350, "max": 700 }
+    },
+    {
+      "id": "industria-ligera",
+      "nombre": "Industria · Ligera",
+      "descripcion": "Taller o planta pequeña con procesos diurnos.",
+      "tipoPropiedad": "industry",
+      "consumoMensualKwh": { "min": 5000, "max": 10000 },
+      "facturaUsdMes": { "min": 500, "max": 1000 }
+    },
+    {
+      "id": "industria-media",
+      "nombre": "Industria · Mediana",
+      "descripcion": "Planta con motores, bombas y operación de varios turnos.",
+      "tipoPropiedad": "industry",
+      "consumoMensualKwh": { "min": 10000, "max": 20000 },
+      "facturaUsdMes": { "min": 1000, "max": 2000 }
+    },
+    {
+      "id": "industria-alta",
+      "nombre": "Industria · Alto consumo",
+      "descripcion": "Operación industrial continua de gran escala.",
+      "tipoPropiedad": "industry",
+      "consumoMensualKwh": { "min": 20000, "max": 40000 },
+      "facturaUsdMes": { "min": 2000, "max": 4000 }
+    }
+  ]
+}

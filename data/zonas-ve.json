@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "fuente": "PVGIS 5.3 / Global Solar Atlas (CC BY 4.0). Valores de referencia adaptados para demostración; no sustituyen un estudio técnico.",
+  "actualizado": "2026-12-07",
+  "zonas": [
+    {
+      "id": "caracas",
+      "ciudad": "Caracas",
+      "estado": "Distrito Capital",
+      "produccionKwhKwpAnio": 1473,
+      "factorZona": 0.95,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "valencia",
+      "ciudad": "Valencia",
+      "estado": "Carabobo",
+      "produccionKwhKwpAnio": 1510,
+      "factorZona": 0.96,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "maracaibo",
+      "ciudad": "Maracaibo",
+      "estado": "Zulia",
+      "produccionKwhKwpAnio": 1493,
+      "factorZona": 0.94,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "barquisimeto",
+      "ciudad": "Barquisimeto",
+      "estado": "Lara",
+      "produccionKwhKwpAnio": 1540,
+      "factorZona": 0.96,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "maracay",
+      "ciudad": "Maracay",
+      "estado": "Aragua",
+      "produccionKwhKwpAnio": 1505,
+      "factorZona": 0.95,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "puerto-la-cruz",
+      "ciudad": "Puerto La Cruz",
+      "estado": "Anzoátegui",
+      "produccionKwhKwpAnio": 1580,
+      "factorZona": 0.97,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "merida",
+      "ciudad": "Mérida",
+      "estado": "Mérida",
+      "produccionKwhKwpAnio": 1420,
+      "factorZona": 0.92,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "san-cristobal",
+      "ciudad": "San Cristóbal",
+      "estado": "Táchira",
+      "produccionKwhKwpAnio": 1395,
+      "factorZona": 0.91,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "ciudad-guayana",
+      "ciudad": "Ciudad Guayana",
+      "estado": "Bolívar",
+      "produccionKwhKwpAnio": 1525,
+      "factorZona": 0.95,
+      "tarifaUsdKwh": 0.1
+    },
+    {
+      "id": "punto-fijo",
+      "ciudad": "Punto Fijo",
+      "estado": "Falcón",
+      "produccionKwhKwpAnio": 1560,
+      "factorZona": 0.96,
+      "tarifaUsdKwh": 0.1
+    }
+  ]
+}

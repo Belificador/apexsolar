@@ -32,8 +32,7 @@ const SIZES: Record<Size, string> = {
 };
 
 /**
- * Solar-styled button/link. Its press animation is the global SunClickEffect;
- * here we add the spring micro-interaction and the light sheen on hover.
+ * Solar-styled button/link with a spring micro-interaction and a light sheen on hover.
  */
 export default function SolarButton({
   children,

@@ -65,6 +65,9 @@ export interface Lead {
   whatsapp: string;
   email: string;
   status: LeadStatus;
+  projectCode?: string;
+  systemSummary?: string;
+  estimatedUsd?: number;
 }
 
 interface LeadsEnvelope {
@@ -114,7 +117,10 @@ function isValidLead(value: unknown): value is Lead {
     typeof lead.whatsapp === "string" &&
     typeof lead.email === "string" &&
     typeof lead.status === "string" &&
-    lead.status in STATUS_LABELS
+    lead.status in STATUS_LABELS &&
+    (lead.projectCode === undefined || typeof lead.projectCode === "string") &&
+    (lead.systemSummary === undefined || typeof lead.systemSummary === "string") &&
+    (lead.estimatedUsd === undefined || typeof lead.estimatedUsd === "number")
   );
 }
 
@@ -162,69 +168,78 @@ function emitChange() {
   window.dispatchEvent(new StorageEvent("storage", { key: LEADS_STORAGE_KEY }));
 }
 
-const DEMO_LEADS: Lead[] = [
+export const DEMO_LEADS: Lead[] = [
   {
-    id: "demo-1",
+    id: "10000000-0000-4000-8000-000000000001",
     createdAt: "2026-11-03T09:15:00.000Z",
     updatedAt: "2026-11-03T09:15:00.000Z",
     isDemo: true,
     propertyType: "house",
-    city: "Querétaro",
+    city: "Caracas",
     monthlyBill: 320,
     budget: "7000_15000",
     timeline: "immediate",
     fullName: "María Fernanda López",
-    whatsapp: "+52 442 123 4567",
+    whatsapp: "+58 412 123 4567",
     email: "mf.lopez@correo.com",
     status: "pending_review",
+    projectCode: "APX-001",
+    systemSummary: "Híbrido con batería · 4.8 kWp · 9 paneles",
+    estimatedUsd: 11800,
   },
   {
-    id: "demo-2",
+    id: "10000000-0000-4000-8000-000000000002",
     createdAt: "2026-11-05T14:40:00.000Z",
     updatedAt: "2026-11-06T10:05:00.000Z",
     isDemo: true,
     propertyType: "business",
-    city: "Guadalajara",
+    city: "Valencia",
     monthlyBill: 780,
     budget: "over_15000",
     timeline: "one_to_three_months",
-    fullName: "Jorge Ramírez",
-    whatsapp: "+52 33 9876 5432",
-    email: "jorge.ramirez@negocio.mx",
+    fullName: "Inversiones Valcentro C.A.",
+    whatsapp: "+58 424 987 6543",
+    email: "jorge.ramirez@negocio.com.ve",
     status: "contacted",
+    projectCode: "APX-002",
+    systemSummary: "On-Grid · 12.4 kWp · 23 paneles",
+    estimatedUsd: 19600,
   },
   {
-    id: "demo-3",
+    id: "10000000-0000-4000-8000-000000000003",
     createdAt: "2026-11-08T11:20:00.000Z",
     updatedAt: "2026-11-08T11:20:00.000Z",
     isDemo: true,
     propertyType: "industry",
-    city: "Monterrey",
+    city: "Maracaibo",
     monthlyBill: 950,
     budget: "over_15000",
     timeline: "immediate",
-    fullName: "Andrea Castillo",
-    whatsapp: "+52 81 5544 3322",
-    email: "a.castillo@industrial.com",
+    fullName: "Planta Maracaibo Solar",
+    whatsapp: "+58 414 554 3322",
+    email: "operaciones@plantamaracaibo.com.ve",
     status: "visit_scheduled",
+    projectCode: "APX-003",
+    systemSummary: "Off-Grid · 28.6 kWp · 52 paneles · batería 18 kWh",
+    estimatedUsd: 42800,
   },
   {
-    id: "demo-4",
+    id: "10000000-0000-4000-8000-000000000004",
     createdAt: "2026-11-12T16:55:00.000Z",
     updatedAt: "2026-11-12T16:55:00.000Z",
     isDemo: true,
     propertyType: "house",
-    city: "CDMX",
+    city: "Barquisimeto",
     monthlyBill: 120,
     budget: "under_3000",
     timeline: "just_quoting",
     fullName: "Luis Herrera",
-    whatsapp: "+52 55 2211 0099",
+    whatsapp: "+58 416 221 0099",
     email: "luis.herrera@correo.com",
     status: "pending_review",
   },
   {
-    id: "demo-5",
+    id: "10000000-0000-4000-8000-000000000005",
     createdAt: "2026-11-14T08:30:00.000Z",
     updatedAt: "2026-11-14T08:30:00.000Z",
     isDemo: true,
@@ -234,8 +249,8 @@ const DEMO_LEADS: Lead[] = [
     budget: "3000_7000",
     timeline: "one_to_three_months",
     fullName: "Carmen Ruiz",
-    whatsapp: "+52 999 7788 6655",
-    email: "carmen.ruiz@tienda.mx",
+    whatsapp: "+58 414 778 6655",
+    email: "carmen.ruiz@tienda.com.ve",
     status: "pending_review",
   },
 ];
@@ -404,7 +419,7 @@ export function clearQuoteDraft(): void {
 }
 
 export function formatMoney(amount: number): string {
-  return new Intl.NumberFormat("es-MX", {
+  return new Intl.NumberFormat("es-VE", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0,
@@ -412,7 +427,7 @@ export function formatMoney(amount: number): string {
 }
 
 export function formatDateTime(iso: string): string {
-  return new Intl.DateTimeFormat("es-MX", {
+  return new Intl.DateTimeFormat("es-VE", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(iso));

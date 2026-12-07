@@ -15,7 +15,7 @@ export default function TrustMarquee() {
   const doubled = [...ITEMS, ...ITEMS];
   return (
     <div
-      className="overflow-hidden border-y border-solar-500/15 bg-white/60 py-4 backdrop-blur-sm"
+      className="overflow-hidden border-y border-clay-shadow/15 bg-clay-surface/70 py-4 backdrop-blur-sm"
       aria-hidden
     >
       <div className="marquee-track flex w-max items-center gap-12 px-6">
