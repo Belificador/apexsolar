@@ -1,55 +1,47 @@
-"use client";
+import { BatteryCharging, Clock, Leaf, ShieldCheck, Sun, Wallet, Wrench, Zap } from "lucide-react";
 
-import { Zap, ShieldCheck, BatteryCharging, Wallet, Leaf, Clock } from "lucide-react";
-
-const ITEMS = [
-  { icon: Wallet, text: "Ahorro de hasta el 80 %" },
-  { icon: ShieldCheck, text: "25 años de garantía" },
-  { icon: BatteryCharging, text: "Respaldo energético" },
-  { icon: Clock, text: "Contacto en menos de 24 h" },
-  { icon: Leaf, text: "Energía limpia y silenciosa" },
-  { icon: Zap, text: "Visita técnica sin costo" },
+const ROW_A = [
+  { icon: Wallet, text: "Ahorro de hasta el 80 %", tone: "tone-sun-strong" },
+  { icon: ShieldCheck, text: "25 años de garantía", tone: "tone-lilac-strong" },
+  { icon: BatteryCharging, text: "Respaldo energético", tone: "tone-mint-strong" },
+  { icon: Clock, text: "Contacto en menos de 24 h", tone: "tone-sky-strong" },
 ];
 
-export default function TrustMarquee() {
-  const doubled = [...ITEMS, ...ITEMS];
+const ROW_B = [
+  { icon: Leaf, text: "Energía limpia y silenciosa", tone: "tone-mint-strong" },
+  { icon: Zap, text: "Visita técnica sin costo", tone: "tone-coral-strong" },
+  { icon: Wrench, text: "Instalación en 1 a 3 días", tone: "tone-sky-strong" },
+  { icon: Sun, text: "Caracas · Valencia · Maracaibo", tone: "tone-sun-strong" },
+];
+
+function Row({ items, reverse }: { items: typeof ROW_A; reverse?: boolean }) {
+  const repeated = [...items, ...items, ...items, ...items];
   return (
-    <div
-      className="overflow-hidden border-y border-clay-shadow/15 bg-clay-surface/70 py-4 backdrop-blur-sm"
-      aria-hidden
-    >
-      <div className="marquee-track flex w-max items-center gap-12 px-6">
-        {doubled.map((item, index) => (
-          <span
-            key={index}
-            className="flex items-center gap-2 text-sm font-medium text-gray-600 whitespace-nowrap"
-          >
-            <item.icon className="h-4 w-4 text-solar-600" aria-hidden />
-            {item.text}
+    <div className={`${reverse ? "marquee-reverse" : "marquee"} flex w-max items-center gap-4 px-2`}>
+      {repeated.map((item, index) => (
+        <span
+          key={index}
+          className="clay-pill flex items-center gap-2.5 whitespace-nowrap py-1.5 pl-1.5 pr-5 text-sm font-extrabold text-navy-950"
+        >
+          <span className={`clay-sphere ${item.tone} grid h-8 w-8 place-items-center`}>
+            <item.icon className="h-4 w-4 text-navy-950" aria-hidden />
           </span>
-        ))}
+          {item.text}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default function TrustMarquee() {
+  return (
+    <div className="marquee-host relative -my-4 overflow-hidden py-10" aria-hidden>
+      <div className="tone-sun clay -rotate-2 scale-105 rounded-none py-4">
+        <Row items={ROW_A} />
       </div>
-      <style jsx>{`
-        .marquee-track {
-          animation: marquee 30s linear infinite;
-        }
-        .marquee-track:hover {
-          animation-play-state: paused;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .marquee-track {
-            animation: none;
-          }
-        }
-        @keyframes marquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
-        }
-      `}</style>
+      <div className="tone-lilac clay relative mt-3 rotate-1 scale-105 rounded-none py-4">
+        <Row items={ROW_B} reverse />
+      </div>
     </div>
   );
 }

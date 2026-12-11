@@ -22,6 +22,13 @@ import {
   ClayStat,
 } from "@/components/ui/clay";
 import SystemVisual from "@/components/solar/SystemVisual";
+import ClayShapes from "@/components/motion/ClayShapes";
+
+const PROPERTY_TONES: Record<PropertyType, string> = {
+  house: "tone-sun-strong",
+  business: "tone-sky-strong",
+  industry: "tone-lilac-strong",
+};
 
 const PROPERTY_ICONS: Record<PropertyType, typeof Home> = {
   house: Home,
@@ -58,8 +65,8 @@ export default function SystemPicker({
   }
 
   return (
-    <section id="sistema" className="relative overflow-hidden bg-clay-bg py-16 sm:py-20">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.12),transparent_65%)]" />
+    <section id="sistema" className="relative overflow-hidden bg-clay-bg py-20 sm:py-28">
+      <ClayShapes preset="cool" />
       <div className="relative mx-auto max-w-6xl px-4">
         <ClaySectionHeading
           eyebrow="Calcula tu sistema"
@@ -79,10 +86,10 @@ export default function SystemPicker({
                     type="button"
                     aria-pressed={active}
                     onClick={() => changeProperty(option)}
-                    className={`clay-option flex flex-col items-start gap-3 p-4 text-left ${active ? "text-navy-950" : "text-slate-600"}`}
+                    className={`clay-option wiggle-host flex flex-col items-start gap-3 p-4 text-left ${active ? "text-navy-950" : "text-slate-600"}`}
                   >
-                    <span className={`grid h-10 w-10 place-items-center rounded-2xl ${active ? "bg-solar-500/15 text-solar-600" : "bg-clay-surface-2 text-slate-500"}`}>
-                      <Icon className="h-5 w-5" aria-hidden />
+                    <span className={`clay-sphere ${PROPERTY_TONES[option]} wiggle grid h-11 w-11 place-items-center ${active ? "" : "opacity-70 saturate-50"}`}>
+                      <Icon className="h-5 w-5 text-navy-950" aria-hidden />
                     </span>
                     <span className="text-sm font-bold leading-tight">{SOLAR_PROPERTY_LABELS[option]}</span>
                   </button>
@@ -125,17 +132,17 @@ export default function SystemPicker({
               <ClayStat label="Área" value={`${quote.areaM2} m²`} icon={<Ruler className="h-3.5 w-3.5" aria-hidden />} />
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-save-500/10 p-4 ring-1 ring-save-500/20">
+            <div className="clay tone-mint mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[24px] p-5">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wide text-save-500">Ahorro mensual estimado</p>
-                <p className="mt-1 text-2xl font-bold text-navy-950">{formatUsd(quote.ahorroMensualUsd)} <span className="text-sm font-medium text-slate-500">USD</span></p>
+                <p className="font-display mt-1 text-3xl font-extrabold">{formatUsd(quote.ahorroMensualUsd)} <span className="text-sm font-semibold opacity-70">USD</span></p>
               </div>
               <ClayBadge tone="green">Hasta 80 % de tu factura</ClayBadge>
             </div>
           </ClayCard>
 
           <ClayCard className="relative overflow-hidden p-5 sm:p-7">
-            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.35),transparent_68%)] blur-2xl" />
+            <span aria-hidden className="clay-sphere tone-sun-strong float-a pointer-events-none absolute -bottom-8 -right-8 h-24 w-24 opacity-90" />
             <div className="relative">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <ClayBadge tone="solar">
@@ -144,7 +151,7 @@ export default function SystemPicker({
                 </ClayBadge>
                 <span className="text-xs font-semibold text-slate-500">{zone.ciudad}, {zone.estado}</span>
               </div>
-              <h3 className="mt-4 text-2xl font-bold text-navy-950">{quote.profile.nombre}</h3>
+              <h3 className="mt-4 text-3xl font-extrabold text-navy-950">{quote.profile.nombre}</h3>
               <p className="mt-1 text-sm leading-relaxed text-slate-600">{quote.profile.descripcion}</p>
 
               <div className="mt-5">
@@ -167,7 +174,7 @@ export default function SystemPicker({
 
               <ClayButton
                 onClick={() => onOpen(profileId, zoneId)}
-                className="mt-6 w-full"
+                className="jelly mt-6 w-full"
                 size="lg"
               >
                 Abrir en el configurador

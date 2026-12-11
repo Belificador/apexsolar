@@ -30,6 +30,7 @@ import {
   ClayCard,
   ClaySectionHeading,
 } from "@/components/ui/clay";
+import ClayShapes from "@/components/motion/ClayShapes";
 
 const DEMO_CODES = [
   { code: "APX-001", label: "Casa López", sub: "Caracas · Residencial" },
@@ -114,8 +115,8 @@ export default function TrackingSection() {
   }
 
   return (
-    <section id="rastreo" className="relative overflow-hidden bg-[#f7f1e8] py-16 sm:py-20">
-      <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.18),transparent_68%)] blur-2xl" />
+    <section id="rastreo" className="relative overflow-hidden bg-clay-surface py-20 sm:py-28">
+      <ClayShapes preset="warm" />
       <div className="relative mx-auto max-w-6xl px-4">
         <ClaySectionHeading
           eyebrow="Rastreo en vivo"
@@ -126,8 +127,8 @@ export default function TrackingSection() {
         <div className="mt-10 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
           <ClayCard className="p-5 sm:p-7">
             <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-solar-500/15 text-solar-600">
-                <ScanLine className="h-5 w-5" aria-hidden />
+              <span className="clay-sphere tone-sky-strong grid h-12 w-12 place-items-center">
+                <ScanLine className="h-5 w-5 text-navy-950" aria-hidden />
               </span>
               <div>
                 <h3 className="text-lg font-bold text-navy-950">Buscar proyecto</h3>
@@ -201,7 +202,7 @@ export default function TrackingSection() {
                         {TRACKING_STAGES[project.stage].title}
                       </ClayBadge>
                     </div>
-                    <h3 className="mt-2 text-2xl font-bold text-navy-950">{project.fullName}</h3>
+                    <h3 className="mt-2 text-3xl font-extrabold text-navy-950">{project.fullName}</h3>
                     <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
                       <MapPin className="h-3.5 w-3.5" aria-hidden />
                       {project.city}
@@ -220,7 +221,7 @@ export default function TrackingSection() {
                     <span>Progreso del proyecto</span>
                     <span>{Math.round(((project.stage + 1) / TRACKING_STAGES.length) * 100)} %</span>
                   </div>
-                  <div className="clay-inset mt-2 h-3 overflow-hidden rounded-full p-0.5">
+                  <div className="clay-inset mt-2 h-5 overflow-hidden rounded-full p-1">
                     <div
                       className="energy-flow h-full rounded-full bg-solar-gradient shadow-[0_0_12px_rgba(245,158,11,0.45)] transition-all duration-500"
                       style={{ width: `${((project.stage + 1) / TRACKING_STAGES.length) * 100}%` }}
@@ -244,12 +245,12 @@ export default function TrackingSection() {
                           />
                         ) : null}
                         <span
-                          className={`relative z-10 mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full ${
+                          className={`clay-sphere relative z-10 mt-0.5 grid h-8 w-8 shrink-0 place-items-center ${
                             completed
-                              ? "bg-solar-500 text-navy-950 shadow-[0_0_14px_rgba(245,158,11,0.45)]"
+                              ? "tone-mint-strong text-navy-950"
                               : current
-                                ? "bg-solar-500/15 text-solar-600 ring-2 ring-solar-500/40"
-                                : "bg-clay-surface-2 text-slate-400"
+                                ? "tone-sun-strong float-c text-navy-950"
+                                : "tone-cream text-slate-400"
                           }`}
                         >
                           {completed ? (

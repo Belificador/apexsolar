@@ -54,6 +54,7 @@ import {
 import { createTrackingProject, type TrackingProject } from "@/lib/tracking";
 import { ClayBadge, ClayButton, ClayInput, ClayLink, ClaySelect, ClayStat } from "@/components/ui/clay";
 import SystemVisual from "@/components/solar/SystemVisual";
+import ClayShapes from "@/components/motion/ClayShapes";
 
 const PROPERTY_ICONS: Record<PropertyType, typeof Home> = {
   house: Home,
@@ -210,12 +211,12 @@ export default function SolarConfigurator({
   if (submitted) {
     const handoffUrl = `/admin#lead=${encodeLeadForHandoff(submitted.lead)}`;
     return (
-      <section id="cotizador" className="relative overflow-hidden bg-navy-950 py-16 sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_0%,rgba(245,158,11,0.16),transparent_58%)]" />
+      <section id="cotizador" className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
+        <ClayShapes preset="night" />
         <div className="relative mx-auto max-w-3xl px-4">
           <div className="clay-dark p-6 sm:p-10">
-            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-save-500/15 text-save-500 ring-1 ring-save-500/30">
-              <CheckCircle2 className="h-9 w-9" aria-hidden />
+            <div className="clay-sphere tone-mint-strong solar-pop mx-auto grid h-20 w-20 place-items-center">
+              <CheckCircle2 className="h-10 w-10 text-navy-950" aria-hidden />
             </div>
             <h2 className="mt-5 text-center text-3xl font-bold text-white">Solicitud registrada</h2>
             <p className="mx-auto mt-2 max-w-xl text-center text-sm leading-relaxed text-slate-400">
@@ -310,14 +311,16 @@ export default function SolarConfigurator({
   }
 
   return (
-    <section id="cotizador" className="relative overflow-hidden bg-navy-950 py-16 sm:py-20">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(245,158,11,0.16),transparent_52%)]" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(30,58,138,0.28),transparent_68%)] blur-2xl" />
+    <section id="cotizador" className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
+      <ClayShapes preset="night" />
       <div className="relative mx-auto max-w-6xl px-4">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-solar-400">Configurador / Cotizador</p>
-          <h2 className="mt-2 text-3xl font-bold leading-tight text-white sm:text-4xl">
-            Diseña tu sistema solar en tiempo real
+          <p className="clay-pill tone-sun keep-ink inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-navy-950">
+            <span className="live-dot" aria-hidden />
+            Configurador / Cotizador
+          </p>
+          <h2 className="mt-4 text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">
+            Diseña tu sistema solar <span className="text-solar-gradient">en tiempo real</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
             Ajusta el perfil, el nivel de necesidad y el modo de cotización. Todo se calcula en tu
@@ -338,7 +341,7 @@ export default function SolarConfigurator({
                   onClick={() => changeProperty(option)}
                   className={`clay-option-dark flex items-center gap-3 p-3.5 text-left ${active ? "text-white" : "text-slate-400"}`}
                 >
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${active ? "bg-solar-500/20 text-solar-300" : "bg-white/[0.04] text-slate-500"}`}>
+                  <span className={`clay-sphere grid h-10 w-10 shrink-0 place-items-center ${active ? "tone-sun-strong text-navy-950" : "tone-ink text-slate-400"}`}>
                     <Icon className="h-4 w-4" aria-hidden />
                   </span>
                   <span className="text-sm font-bold leading-tight">{SOLAR_PROPERTY_LABELS[option]}</span>
@@ -445,7 +448,7 @@ export default function SolarConfigurator({
                         onClick={() => selectNeed(option)}
                         className={`clay-option-dark flex items-start gap-3 p-3 text-left ${active ? "text-white" : "text-slate-400"}`}
                       >
-                        <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl ${active ? "bg-solar-500/20 text-solar-300" : "bg-white/[0.04] text-slate-500"}`}>
+                        <span className={`clay-sphere mt-0.5 grid h-9 w-9 shrink-0 place-items-center ${active ? "tone-sun-strong text-navy-950" : "tone-ink text-slate-400"}`}>
                           <Icon className="h-4 w-4" aria-hidden />
                         </span>
                         <span>
@@ -502,7 +505,7 @@ export default function SolarConfigurator({
                   ))}
                   <div className="flex items-center justify-between gap-3 py-3">
                     <span className="text-sm font-bold text-white">Total estimado</span>
-                    <span className="text-xl font-bold text-solar-300">{formatUsd(quote.totalUsd)}</span>
+                    <span className="font-display text-2xl font-extrabold text-solar-300">{formatUsd(quote.totalUsd)}</span>
                   </div>
                 </div>
               </div>
@@ -585,7 +588,7 @@ export default function SolarConfigurator({
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="mt-4 w-full"
+                className="jelly mt-4 w-full"
                 size="lg"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
