@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { HelpCircle, Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import Reveal from "@/components/motion/Reveal";
+import Reveal, { RevealItem, RevealStagger } from "@/components/motion/Reveal";
+import ClayShapes from "@/components/motion/ClayShapes";
+import ClaySun from "@/components/motion/ClaySun";
 
 const FAQ_ITEMS = [
   {
@@ -24,7 +26,7 @@ const FAQ_ITEMS = [
   {
     question: "¿Cuánto tarda la instalación y qué garantía tiene?",
     answer:
-      "Una instalación residencial típica se completa en 1 a 3 días de trabajo en sitio. Los paneles cuentan con garantía de rendimiento de 25 años según fabricante, además de garantía de instalación por nuestra equipo técnico.",
+      "Una instalación residencial típica se completa en 1 a 3 días de trabajo en sitio. Los paneles cuentan con garantía de rendimiento de 25 años según fabricante, además de garantía de instalación por nuestro equipo técnico.",
   },
 ];
 
@@ -32,55 +34,67 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduced = useReducedMotion();
   return (
-    <section id="preguntas" className="bg-[#f7f1e8] py-16 sm:py-20">
-      <div className="mx-auto max-w-3xl px-4">
-        <Reveal>
-          <h2 className="text-center text-3xl font-bold text-navy-950">Preguntas frecuentes</h2>
-          <span
-            aria-hidden
-            className="mx-auto mt-3 block h-1 w-20 rounded-full bg-solar-gradient"
-          />
+    <section id="preguntas" className="relative overflow-hidden bg-clay-bg py-20 sm:py-28">
+      <ClayShapes preset="corner" />
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[0.8fr_1.2fr]">
+        <Reveal className="text-center lg:text-left">
+          <p className="clay-pill tone-mint keep-ink inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-navy-950">
+            <HelpCircle className="h-3.5 w-3.5" aria-hidden />
+            Resolvemos tus dudas
+          </p>
+          <h2 className="mt-4 text-4xl font-extrabold leading-[1.05] text-navy-950 sm:text-5xl">
+            Preguntas <span className="text-solar-gradient">frecuentes</span>
+          </h2>
+          <p className="mt-4 text-slate-600">
+            Lo que más nos preguntan antes de dar el salto a la energía solar.
+          </p>
+          <div className="float-b mx-auto mt-10 hidden w-44 lg:mx-0 lg:block">
+            <ClaySun />
+          </div>
         </Reveal>
-        <Reveal className="clay-card mt-10 divide-y divide-clay-shadow/15 overflow-hidden" delay={0.15}>
+
+        <RevealStagger className="space-y-4" stagger={0.1}>
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={item.question}>
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="option-tap flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition hover:bg-solar-500/5"
-                  aria-expanded={isOpen}
+              <RevealItem key={item.question}>
+                <div
+                  className={`clay ${isOpen ? "tone-sun" : "tone-cream"} overflow-hidden rounded-[28px] transition-[background] duration-300`}
                 >
-                  <span className="font-medium text-navy-950">{item.question}</span>
-                  <motion.span
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="shrink-0 text-gray-500"
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    className="option-tap flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                    aria-expanded={isOpen}
                   >
-                    <ChevronDown className="h-5 w-5" aria-hidden />
-                  </motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      key="answer"
-                      initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      animate={reduced ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-                      exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
+                    <span className="font-display text-base font-bold sm:text-lg">{item.question}</span>
+                    <motion.span
+                      animate={{ rotate: isOpen ? 135 : 0 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                      className={`clay-sphere ${isOpen ? "tone-ink" : "tone-sun-strong"} grid h-10 w-10 shrink-0 place-items-center`}
                     >
-                      <p className="px-6 pb-5 text-sm leading-relaxed text-gray-700">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
-              </div>
+                      <Plus className={`h-5 w-5 ${isOpen ? "text-white" : "text-navy-950"}`} aria-hidden />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen ? (
+                      <motion.div
+                        key="answer"
+                        initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        animate={reduced ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                        exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-6 pb-6 text-sm leading-relaxed opacity-85">{item.answer}</p>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+                </div>
+              </RevealItem>
             );
           })}
-        </Reveal>
+        </RevealStagger>
       </div>
     </section>
   );

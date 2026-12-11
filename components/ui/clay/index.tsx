@@ -15,15 +15,15 @@ type ClayButtonVariant = "primary" | "dark" | "ghost";
 type ClayButtonSize = "sm" | "md" | "lg";
 
 const BUTTON_SIZES: Record<ClayButtonSize, string> = {
-  sm: "px-3.5 py-2 text-xs",
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-6 py-3.5 text-base",
+  sm: "px-4 py-2 text-xs",
+  md: "px-5 py-3 text-sm",
+  lg: "px-7 py-4 text-base",
 };
 
 const BUTTON_VARIANTS: Record<ClayButtonVariant, string> = {
   primary: "clay-btn",
   dark: "clay-btn-dark",
-  ghost: "clay-card-soft border border-clay-shadow/20 text-navy-950",
+  ghost: "clay-btn-ghost",
 };
 
 interface ClayButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -95,14 +95,17 @@ export function ClayBadge({
   className,
 }: {
   children: ReactNode;
-  tone?: "light" | "dark" | "solar" | "green";
+  tone?: "light" | "dark" | "solar" | "green" | "sky" | "lilac" | "coral";
   className?: string;
 }) {
   const tones = {
     light: "clay-badge",
     dark: "clay-badge-dark",
-    solar: "inline-flex items-center gap-1.5 rounded-full bg-solar-500/15 px-2.5 py-1 text-[11px] font-bold text-solar-600 ring-1 ring-solar-500/30",
-    green: "inline-flex items-center gap-1.5 rounded-full bg-save-500/10 px-2.5 py-1 text-[11px] font-bold text-save-500 ring-1 ring-save-500/25",
+    solar: "clay-pill tone-sun keep-ink inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-extrabold text-navy-950",
+    green: "clay-pill tone-mint keep-ink inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-extrabold text-navy-950",
+    sky: "clay-pill tone-sky keep-ink inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-extrabold text-navy-950",
+    lilac: "clay-pill tone-lilac keep-ink inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-extrabold text-navy-950",
+    coral: "clay-pill tone-coral keep-ink inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-extrabold text-navy-950",
   };
   return <span className={cx(tones[tone], className)}>{children}</span>;
 }
@@ -126,16 +129,17 @@ export function ClaySectionHeading({
       {eyebrow ? (
         <p
           className={cx(
-            "text-xs font-bold uppercase tracking-[0.22em]",
-            isDark ? "text-solar-400" : "text-solar-600",
+            "clay-pill inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em]",
+            isDark ? "tone-ink text-solar-300" : "tone-sun keep-ink text-navy-950",
           )}
         >
+          <span className="live-dot" aria-hidden />
           {eyebrow}
         </p>
       ) : null}
       <h2
         className={cx(
-          "mt-2 text-3xl font-bold leading-tight sm:text-4xl",
+          "mt-4 text-4xl font-extrabold leading-[1.05] sm:text-5xl",
           isDark ? "text-white" : "text-navy-950",
         )}
       >
